@@ -43,7 +43,13 @@ export const TOKENS = {
     "glow-emerald",
     "glow-teal",
     "glow-cyan",
-    "glow-gold"
+    "glow-gold",
+    "pub-draft",
+    "pub-review",
+    "pub-blocked",
+    "pub-published",
+    "licence-pending",
+    "demo"
   ],
   "shadows": [
     "shadow-float",
@@ -85,12 +91,17 @@ export const TOKENS = {
     "z-drawer",
     "z-toast"
   ],
+  "opacity": [
+    "opacity-disabled",
+    "opacity-ornament"
+  ],
   "families": [
     "display",
     "sans",
     "quran",
     "naskh",
-    "mono"
+    "mono",
+    "urdu"
   ],
   "typeStyles": [
     "display-xl",
@@ -103,10 +114,13 @@ export const TOKENS = {
     "body-sm",
     "label",
     "eyebrow",
+    "transliteration",
     "quran-ayah",
     "quran-inline",
     "naskh-text",
     "arabic-ui",
-    "reference"
+    "urdu-ui",
+    "reference",
+    "data-cell"
   ]
 } as const;
