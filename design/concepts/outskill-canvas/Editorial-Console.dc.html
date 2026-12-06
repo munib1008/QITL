@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QITL — Editorial console</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0c2927}a:hover{color:#3d5a4e}
+:focus-visible{outline:2px solid #0c2927;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; background: #f7f3ea; color: #0b171b; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; line-height: 20px; overflow: hidden;">
+
+<!-- Rail -->
+<nav aria-label="Console" style="width: 232px; flex: none; background: #0b171b; color: #f7f3ea; display: flex; flex-direction: column; padding: 16px 0;">
+<div style="padding: 0 16px 16px; border-bottom: 1px solid #24383a; display: flex; align-items: center; gap: 10px;"><img src="/_blob/0f35333e7207124e9ce68a9937b49cd0" alt="QITL logo" width="24" height="24" style="display: block; width: 24px; height: 24px; object-fit: contain;"><span style="font-weight: 600; font-size: 13px; letter-spacing: 0.04em;">QITL Editorial</span></div>
+<sc-for list="{{rail}}" as="g" hint-placeholder-count="4">
+<div style="padding: 16px 8px 0;">
+<p style="margin: 0 8px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #a8beb2;">{{g.label}}</p>
+<sc-for list="{{g.items}}" as="i" hint-placeholder-count="3">
+<a href="#" style="{{i.style}}"><span>{{i.t}}</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #a8beb2;">{{i.c}}</span></a>
+</sc-for>
+</div>
+</sc-for>
+<div style="margin-top: auto; padding: 12px 16px; border-top: 1px solid #24383a; font-size: 12px; color: #a8beb2;">Signed in as <span style="color: #f7f3ea;">[Editor]</span><br>Role: editor · reviewer</div>
+</nav>
+
+<!-- Queue -->
+<section aria-label="Review queue" style="flex: 1; min-width: 0; display: flex; flex-direction: column; border-right: 1px solid #d9d2c3;">
+<header style="padding: 20px 24px 16px; border-bottom: 1px solid #d9d2c3; background: #fffdf8; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; align-items: baseline; gap: 12px;">
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600;">Scholarly review queue</h1>
+<span style="font-size: 13px; color: #7a5a1e; font-weight: 600; border: 1px dashed #7a5a1e; border-radius: 2px; padding: 0 6px;">DEMO DATA</span>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+<label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border: 1px solid #6e7e79; border-radius: 4px; background: #fffdf8; width: 260px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#55635f" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Filter queue</span><input type="search" placeholder="Filter by ID, title, reviewer" style="border: 0; background: transparent; font: inherit; flex: 1; min-width: 0; outline: none;"></label>
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+<button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #6e7e79; border-radius: 4px; background: transparent; font: inherit; font-size: 13px; cursor: pointer;">{{c}} <span aria-hidden="true" style="color: #55635f;">▾</span></button>
+</sc-for>
+</div>
+</header>
+<div style="flex: 1; overflow: auto;">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+<thead><tr style="text-align: left; color: #55635f; background: #efe9dc;">
+<th scope="col" style="padding: 10px 12px 10px 24px; font-weight: 600; border-bottom: 1px solid #d9d2c3;">Item</th>
+<th scope="col" style="padding: 10px 12px; font-weight: 600; border-bottom: 1px solid #d9d2c3;">Type</th>
+<th scope="col" style="padding: 10px 12px; font-weight: 600; border-bottom: 1px solid #d9d2c3;">Status</th>
+<th scope="col" style="padding: 10px 12px; font-weight: 600; border-bottom: 1px solid #d9d2c3;">Licence</th>
+<th scope="col" style="padding: 10px 24px 10px 12px; font-weight: 600; border-bottom: 1px solid #d9d2c3;">Rev</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<tr onClick="{{r.pick}}" style="{{r.style}}">
+<td style="padding: 10px 12px 10px 24px; border-bottom: 1px solid #d9d2c3;"><button type="button" onClick="{{r.pick}}" style="border: 0; background: transparent; padding: 0; font: inherit; text-align: left; cursor: pointer; color: #0b171b;"><span style="display: block; font-weight: 500;">{{r.title}}</span><span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #55635f;">{{r.id}}</span></button></td>
+<td style="padding: 10px 12px; border-bottom: 1px solid #d9d2c3;">{{r.type}}</td>
+<td style="padding: 10px 12px; border-bottom: 1px solid #d9d2c3;"><span style="display: inline-flex; gap: 6px; align-items: center; font-weight: 600; color: {{r.sc}};"><span aria-hidden="true" style="width: 8px; height: 8px; border: 1.5px solid {{r.sc}}; border-radius: {{r.shape}};"></span>{{r.status}}</span></td>
+<td style="padding: 10px 12px; border-bottom: 1px solid #d9d2c3; color: {{r.lc}};">{{r.licence}}</td>
+<td style="padding: 10px 24px 10px 12px; border-bottom: 1px solid #d9d2c3; font-family: 'IBM Plex Mono', monospace; font-size: 12px;">{{r.rev}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- Detail -->
+<section aria-label="Item detail" style="width: 560px; flex: none; display: flex; flex-direction: column; background: #fffdf8;">
+<header style="padding: 20px 24px; border-bottom: 1px solid #d9d2c3;">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #55635f;">{{sel.id}} · {{sel.rev}}</p>
+<h2 style="margin: 4px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; line-height: 32px; font-weight: 600;">{{sel.title}}</h2>
+<div style="display: flex; gap: 20px; margin-top: 14px; border-bottom: 1px solid #d9d2c3;" role="tablist" aria-label="Detail">
+<button type="button" role="tab" aria-selected="true" style="border: 0; border-bottom: 2px solid #b8944d; background: transparent; padding: 6px 0; margin-bottom: -1px; font: inherit; font-weight: 600; cursor: pointer;">Changes</button>
+<button type="button" role="tab" aria-selected="false" style="border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 6px 0; font: inherit; color: #55635f; cursor: pointer;">Sources</button>
+<button type="button" role="tab" aria-selected="false" style="border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 6px 0; font: inherit; color: #55635f; cursor: pointer;">History</button>
+</div>
+</header>
+<div style="flex: 1; overflow: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px;">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 20px; border: 1px solid #d9d2c3; border-radius: 4px; overflow: hidden;">
+<div style="padding: 6px 12px; background: #efe9dc; color: #55635f;">{{sel.diffHead}}</div>
+<div style="padding: 6px 12px; background: #f8e6dd; color: #a3360f;">− {{sel.minus}}</div>
+<div style="padding: 6px 12px; background: #dce5df; color: #1d5c73;">+ {{sel.plus}}</div>
+</div>
+<div style="border: 1px solid #d9d2c3; border-radius: 4px; padding: 14px;">
+<p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">CLAIMS AND EVIDENCE</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;">
+<sc-for list="{{sel.claims}}" as="c" hint-placeholder-count="2">
+<li style="display: flex; justify-content: space-between; gap: 12px;"><span>{{c.t}}</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: {{c.c}}; white-space: nowrap;">{{c.r}}</span></li>
+</sc-for>
+</ul>
+</div>
+<div role="note" style="border: 1px solid #7a4e00; border-radius: 4px; padding: 12px 14px; color: #7a4e00; font-size: 13px; background: #fffdf8;">{{sel.warning}}</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600;">Review note
+<textarea rows="3" placeholder="Required when requesting changes" style="font: inherit; font-weight: 400; border: 1px solid #6e7e79; border-radius: 4px; padding: 8px 10px; resize: vertical; background: #fffdf8;"></textarea></label>
+</div>
+<footer style="padding: 16px 24px; border-top: 1px solid #d9d2c3; display: flex; gap: 8px; align-items: center;">
+<button type="button" style="min-height: 40px; padding: 0 16px; border: 1px solid #6e7e79; border-radius: 4px; background: transparent; font: inherit; font-weight: 500; cursor: pointer;">Request changes</button>
+<button type="button" disabled="{{sel.blocked}}" aria-describedby="approve-why" style="{{sel.approveStyle}}">Approve for publication</button>
+<span id="approve-why" style="font-size: 12px; color: #55635f; margin-left: 4px;">{{sel.why}}</span>
+</footer>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 0 }; }
+  renderVals() {
+    const S = {
+      review: { sc: '#1f4e79', shape: '50%' }, draft: { sc: '#5e716d', shape: '0' },
+      blocked: { sc: '#a3360f', shape: '1px' }, published: { sc: '#1d5c73', shape: '50%' }
+    };
+    const data = [
+      { id: 'story/nuh/ch-02', title: 'Nuh — Chapter 2: The call', type: 'Story', status: 'In review', k: 'review', licence: 'Original text', rev: 'r14',
+        diffHead: 'paragraph 3 · reading level: full', minus: '…remained among them for many centuries.', plus: '…remained among them a thousand years less fifty. [Q 29:14]',
+        claims: [{ t: 'Duration among his people', r: 'Q 29:14', c: '#0c2927' }, { t: 'Called by night and day', r: 'Q 71:5', c: '#0c2927' }],
+        warning: 'Second independent review required before publication.', blocked: false, why: 'You are the second reviewer.' },
+      { id: 'place/al-judi', title: 'Al-Judi — geometry', type: 'Place', status: 'Blocked', k: 'blocked', licence: 'n/a', rev: 'r3',
+        diffHead: 'geometry · point → region', minus: 'POINT(—, —)', plus: 'POLYGON(region) · evidence: disputed',
+        claims: [{ t: 'Ark rested on al-Judi', r: 'Q 11:44', c: '#0c2927' }, { t: 'Location', r: '◆ disputed', c: '#7a4e00' }],
+        warning: 'Exact coordinates rejected: location is disputed. Publish as a labelled region only.', blocked: true, why: 'Blocked until geometry is a region.' },
+      { id: 'translation/[edition]', title: '[Translation edition B]', type: 'Translation', status: 'Draft', k: 'draft', licence: 'Licence pending', rev: 'r1',
+        diffHead: 'edition import', minus: '—', plus: '6,236 ayat imported · checksum pending',
+        claims: [{ t: 'Licence agreement', r: 'not on file', c: '#7a4e00' }],
+        warning: 'Cannot publish: licence is not on file.', blocked: true, why: 'Licence pending.' },
+      { id: 'hadith/[collection]/[no]', title: '[Narration] — grading', type: 'Hadith', status: 'In review', k: 'review', licence: 'Licensed', rev: 'r2',
+        diffHead: 'grading', minus: 'grade: —', plus: 'grade: [grade] · grader: [named grader]',
+        claims: [{ t: 'Grade and named grader', r: '[source]', c: '#3d5a4e' }],
+        warning: 'Gradings must name the grader and cite the source.', blocked: false, why: 'Ready for your decision.' },
+      { id: 'event/hijra', title: 'The Hijra', type: 'Event', status: 'Published', k: 'published', licence: 'Original text', rev: 'r9',
+        diffHead: 'no pending change', minus: '—', plus: '—',
+        claims: [{ t: 'Year', r: '622 CE · 1 AH', c: '#3d5a4e' }],
+        warning: 'Published. Corrections open a new revision.', blocked: true, why: 'Already published.' },
+      { id: 'asma/ar-rahman', title: 'Ar-Rahman — explanation', type: 'Asma', status: 'Draft', k: 'draft', licence: 'Original text', rev: 'r4',
+        diffHead: 'explanation · source added', minus: '[unsourced sentence]', plus: '[sourced sentence] · [Scholar], [Work]',
+        claims: [{ t: 'Occurrences', r: 'from canonical text', c: '#0c2927' }],
+        warning: 'Draft. Submit for review to continue.', blocked: true, why: 'Not submitted for review.' }
+    ];
+    const sel = this.state.sel;
+    const rows = data.map((d, i) => ({ ...d, ...S[d.k], lc: d.licence === 'Licence pending' ? '#7a4e00' : '#0b171b', pick: () => this.setState({ sel: i }), style: 'cursor: pointer; ' + (i === sel ? 'background: #dce5df;' : '') }));
+    const s = data[sel];
+    return {
+      rail: [
+        { label: 'REVIEW', items: [{ t: 'Scholarly review', c: '4' }, { t: 'Evidence checks', c: '2' }, { t: 'Corrections', c: '1' }] },
+        { label: 'CONTENT', items: [{ t: 'Stories', c: '' }, { t: 'Events and people', c: '' }, { t: 'Places', c: '' }, { t: 'Translations', c: '' }, { t: 'Hadith', c: '' }] },
+        { label: 'PRODUCTION', items: [{ t: 'Story studio', c: '' }, { t: 'Media', c: '' }] },
+        { label: 'ADMIN', items: [{ t: 'Users and roles', c: '' }, { t: 'Licences', c: '' }, { t: 'Audit log', c: '' }] }
+      ].map((g) => ({ ...g, items: g.items.map((it) => ({ ...it, style: 'display: flex; justify-content: space-between; align-items: center; min-height: 32px; padding: 0 8px; border-radius: 4px; text-decoration: none; font-size: 13px; ' + (it.t === 'Scholarly review' ? 'background: #18302d; color: #f7f3ea; font-weight: 600;' : 'color: #dce5df;') })) })),
+      chips: ['Status', 'Type', 'Assigned to me', 'Licence'],
+      rows,
+      sel: { ...s, approveStyle: 'min-height: 40px; padding: 0 16px; border: 0; border-radius: 4px; background: #0c2927; color: #f7f3ea; font: inherit; font-weight: 600; ' + (s.blocked ? 'opacity: 0.45; cursor: not-allowed;' : 'cursor: pointer;') }
+    };
+  }
+}
+</script>
+</body>
+</html>

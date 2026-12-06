@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QITL — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Amiri:wght@400;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Arabic:wght@400;600&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Noto+Naskh+Arabic:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap">
+<style>
+body{margin:0;background:#f7f3ea}
+a{color:#0c2927}a:hover{color:#3d5a4e}
+:focus-visible{outline:2px solid #0c2927;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 100%; background: #f7f3ea; color: #0b171b; font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 16px; line-height: 24px;">
+
+<!-- Header -->
+<header style="background: #0c2927; color: #f7f3ea; border-bottom: 1px solid #1a4a45;">
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px;">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; color: #f7f3ea; text-decoration: none; padding: 10px 0;" aria-label="QITL home">
+<img src="/_blob/0f35333e7207124e9ce68a9937b49cd0" alt="QITL logo" width="32" height="32" style="display: block; width: 32px; height: 32px; object-fit: contain;">
+<span style="display: flex; flex-direction: column; line-height: 1.1;"><span style="font-weight: 600; letter-spacing: 0.06em; font-size: 15px;">QITL</span><span style="font-size: 12px; color: #a8beb2;">Quran in Timeline</span></span>
+</a>
+<nav aria-label="Primary" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 520px;">
+<sc-for list="{{nav}}" as="g" hint-placeholder-count="6">
+<button type="button" style="background: transparent; border: 0; color: #f7f3ea; font: inherit; font-size: 14px; font-weight: 500; padding: 10px 12px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; gap: 6px; min-height: 44px;">{{g.label}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a8beb2" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+</sc-for>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px;">
+<button type="button" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; background: #1a4a45; border: 1px solid #3d5a4e; color: #f7f3ea; border-radius: 4px; font: inherit; font-size: 14px; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Search<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #a8beb2; border: 1px solid #3d5a4e; border-radius: 2px; padding: 0 4px;">⌘K</span></button>
+<button type="button" aria-label="Language: English" style="min-height: 40px; padding: 0 10px; background: transparent; border: 1px solid #3d5a4e; color: #f7f3ea; border-radius: 4px; font: inherit; font-size: 13px; cursor: pointer;">EN · ع · اردو</button>
+<button type="button" aria-label="Switch to dark theme" style="width: 40px; height: 40px; background: transparent; border: 1px solid #3d5a4e; color: #f7f3ea; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg></button>
+<a href="#signin" style="color: #f7f3ea; font-size: 14px; font-weight: 500; padding: 10px 8px;">Sign in</a>
+</div>
+</div>
+</header>
+
+<!-- A. Opening -->
+<section id="top" style="background: #0c2927; color: #f7f3ea; position: relative; overflow: hidden;">
+<svg aria-hidden="true" width="100%" height="100%" style="position: absolute; inset: 0; opacity: 0.16;"><defs><pattern id="star8" width="56" height="56" patternUnits="userSpaceOnUse"><g fill="none" stroke="#a8beb2" stroke-width="0.8"><rect x="18" y="18" width="20" height="20"></rect><rect x="18" y="18" width="20" height="20" transform="rotate(45 28 28)"></rect><path d="M0 28h4M52 28h4M28 0v4M28 52v4"></path></g></pattern><linearGradient id="fadeL" x1="0" x2="1"><stop offset="0.35" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#fff" stop-opacity="1"></stop></linearGradient><mask id="m1"><rect width="100%" height="100%" fill="url(#fadeL)"></rect></mask></defs><rect width="100%" height="100%" fill="url(#star8)" mask="url(#m1)"></rect></svg>
+<div style="position: relative; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 96px 32px 88px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-end;">
+<div style="flex: 999 1 560px; min-width: 0; max-width: 820px;">
+<p style="margin: 0 0 24px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; color: #d4b26e;">THE ISLAMIC KNOWLEDGE ATLAS</p>
+<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 64px; line-height: 68px; font-weight: 500; letter-spacing: -0.02em;">Discover the connections between revelation, history and knowledge.</h1>
+<p style="margin: 28px 0 0; max-width: 60ch; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 32px; color: #dce5df;">Explore the story. Follow the evidence. The Quran, authenticated Hadith, the prophets, people and places, connected in one calm reading experience, with every claim showing where it comes from.</p>
+<form role="search" style="margin-top: 40px; display: flex; max-width: 640px; background: #fffdf8; border-radius: 4px; border: 1px solid #a8beb2;">
+<label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Search QITL</label>
+<span style="display: flex; align-items: center; padding-left: 16px; color: #55635f;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span>
+<input id="q" type="search" placeholder="A surah, a prophet, a place, a hadith reference…" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 16px; color: #0b171b; padding: 0 12px; height: 52px; outline: none;">
+<button type="submit" style="margin: 6px; padding: 0 20px; border: 0; border-radius: 4px; background: #0c2927; color: #f7f3ea; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer;">Search</button>
+</form>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px;">
+<a href="#journey" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; background: #b8944d; color: #0b171b; border-radius: 4px; font-weight: 600; font-size: 15px; text-decoration: none;">Begin the journey<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="Quran-Reader.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid #a8beb2; color: #f7f3ea; border-radius: 4px; font-weight: 500; font-size: 15px; text-decoration: none;">Read the Quran</a>
+<a href="Timeline-Atlas.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid #a8beb2; color: #f7f3ea; border-radius: 4px; font-weight: 500; font-size: 15px; text-decoration: none;">Explore the Atlas</a>
+</div>
+</div>
+
+<aside aria-label="The sequence of prophetic history" style="flex: 1 1 340px; min-width: 0; max-width: 420px; border-left: 1px solid #1a4a45; padding-left: 32px;">
+<p style="margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #a8beb2;">BEFORE RECORDED CHRONOLOGY</p>
+<p style="margin: 0 0 24px; font-size: 14px; line-height: 20px; color: #a8beb2;">Shown in relative order. No dates are assigned.</p>
+<ol style="list-style: none; margin: 0; padding: 0; position: relative;">
+<sc-for list="{{heroStops}}" as="s" hint-placeholder-count="5">
+<li style="display: flex; gap: 16px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #1a4a45;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #d4b26e; width: 22px;">{{s.n}}</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; line-height: 28px; flex: 1;">{{s.name}}</span>
+<span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 15px; color: #a8beb2;">{{s.hon}}</span>
+</li>
+</sc-for>
+</ol>
+<div style="display: flex; align-items: center; gap: 12px; margin: 20px 0 10px;"><span style="flex: 1; height: 1px; background: #b8944d;"></span><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #d4b26e;">DATED HISTORY</span></div>
+<div style="display: flex; gap: 16px; align-items: baseline;">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; line-height: 28px; flex: 1;">Muhammad <span style="font-family: 'Amiri', serif;">ﷺ</span></span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #dce5df;">c. 570 CE</span>
+</div>
+<p style="margin: 6px 0 0; font-size: 13px; color: #a8beb2; display: flex; align-items: center; gap: 6px;"><span aria-hidden="true" style="font-weight: 600;">≈</span>Historians estimate the year of birth</p>
+</aside>
+</div>
+</section>
+
+<!-- B. Journey -->
+<section id="journey" style="background: #061519; color: #f2f8f4; position: relative; overflow: hidden;">
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 48px;">
+<div style="flex: 1 1 320px; min-width: 0; max-width: 400px;">
+<p style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #e6c88d;">THE JOURNEY · 29 STOPS</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 44px; line-height: 50px; font-weight: 500; letter-spacing: -0.01em;">From the first human to the final Messenger.</h2>
+<p style="margin: 24px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 32px; color: #98b7b0;">Each stop opens a chapter you can read in full, without an account. Where the order is known but the date is not, the line says so.</p>
+<div style="margin-top: 32px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #98b7b0;">
+<span style="display: flex; align-items: center; gap: 10px;"><span style="width: 28px; height: 2px; background: linear-gradient(90deg, #3ddc97, #2cc4b4);"></span>Relative order — undated</span>
+<span style="display: flex; align-items: center; gap: 10px;"><span style="width: 28px; height: 2px; background: #d9b56a;"></span>Historically dated</span>
+</div>
+</div>
+<ol style="flex: 999 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0 0 0 40px; position: relative; display: flex; flex-direction: column; gap: 20px;">
+<span aria-hidden="true" style="position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, #3ddc97 0%, #2cc4b4 70%, #d9b56a 100%);"></span>
+<sc-for list="{{journey}}" as="j" hint-placeholder-count="5">
+<li style="position: relative;">
+<span aria-hidden="true" style="position: absolute; left: -36px; top: 26px; width: 12px; height: 12px; transform: rotate(45deg); border: 2px solid {{j.dot}}; background: #061519;"></span>
+<article style="background: rgba(15,42,49,0.58); border: 1px solid rgba(167,188,192,0.18); border-radius: 8px; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-start;">
+<div style="flex: 999 1 300px; min-width: 0;">
+<p style="margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #98b7b0;">{{j.era}}</p>
+<h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; line-height: 34px; font-weight: 500;">{{j.name}} <span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 16px; color: #98b7b0;">{{j.hon}}</span></h3>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 26px; color: #d5e4de;">{{j.line}}</p>
+</div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #a5f0d6; border: 1px solid rgba(165,240,214,0.4); border-radius: 2px; padding: 2px 8px;"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><g fill="#a5f0d6"><rect x="6" y="6" width="12" height="12"></rect><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"></rect></g></svg>{{j.ev}}</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #e6c88d;">{{j.ref}}</span>
+<span style="font-size: 13px; color: #98b7b0;">{{j.when}}</span>
+</div>
+</article>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<!-- C. Explore knowledge -->
+<section style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 96px 32px 64px;">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; border-bottom: 1px solid #d9d2c3; padding-bottom: 24px;">
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 44px; line-height: 50px; font-weight: 500; letter-spacing: -0.01em;">Explore knowledge</h2>
+<p style="margin: 0; max-width: 52ch; color: #55635f;">Twelve collections, one evidence standard. Start anywhere; every page links to what it rests on.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 48px;">
+<!-- Feature: Quran -->
+<article style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+<div style="background: #fffdf8; border: 1px solid #d9d2c3; border-radius: 8px; padding: 48px 40px; display: flex; flex-direction: column; align-items: center; gap: 16px;">
+<p dir="rtl" lang="ar" style="margin: 0; font-family: 'Amiri Quran', 'Amiri', 'Noto Naskh Arabic', serif; font-size: 40px; line-height: 2.1; color: #0b171b; text-align: center;">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+<p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #55635f; text-align: center;">[Licensed translation · translator and edition shown here]</p>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #55635f;">Q 1:1 · Al-Fatihah</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start;">
+<div style="flex: 999 1 320px;">
+<p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #7a5a1e;">READ · FLAGSHIP</p>
+<h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; line-height: 40px; font-weight: 600;">The Quran, read three ways</h3>
+<p style="margin: 12px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 32px;">Read without distraction. Study with tafsir, word-by-word and related Hadith side by side. Explore the people, places and events a passage connects to.</p>
+</div>
+<a href="Quran-Reader.dc.html" style="flex: 1 1 160px; display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 0 20px; background: #0c2927; color: #f7f3ea; border-radius: 4px; font-weight: 600; font-size: 15px; text-decoration: none; margin-top: 28px;">Open the reader</a>
+</div>
+</article>
+
+<!-- Index -->
+<nav aria-label="All collections" style="flex: 1 1 340px; min-width: 0; max-width: 460px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; align-content: start;">
+<sc-for list="{{index}}" as="grp" hint-placeholder-count="4">
+<div>
+<p style="margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid #d9d2c3; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">{{grp.label}}</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column;">
+<sc-for list="{{grp.items}}" as="it" hint-placeholder-count="4">
+<li><a href="#" style="display: flex; justify-content: space-between; align-items: center; min-height: 36px; text-decoration: none; color: #0b171b; font-size: 15px;">{{it}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5e716d" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+</sc-for>
+</ul>
+</div>
+</sc-for>
+</nav>
+</div>
+
+<!-- Three distinct panels -->
+<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 64px;">
+<a href="Timeline-Atlas.dc.html" style="flex: 2 1 420px; min-width: 0; text-decoration: none; color: inherit; border: 1px solid #d9d2c3; border-radius: 8px; overflow: hidden; background: #fffdf8; display: flex; flex-direction: column;">
+<svg role="img" aria-label="Schematic map: Makkah and Madinah as established points, Al-Judi as a disputed region" viewBox="0 0 520 220" style="display: block; width: 100%; height: 220px; background: #efe9dc;">
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#5e716d" stroke-width="1"></path></pattern></defs>
+<path d="M30 180 C90 150 120 170 170 140 S260 120 300 90 S400 70 500 40" fill="none" stroke="#d9d2c3" stroke-width="1"></path>
+<path d="M0 120 C60 110 110 130 160 115 S260 100 330 110" fill="none" stroke="#d9d2c3" stroke-width="1"></path>
+<ellipse cx="390" cy="58" rx="58" ry="30" fill="url(#hatch)" stroke="#5e716d" stroke-dasharray="4 3"></ellipse>
+<text x="390" y="104" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#55635f">Al-Judi · disputed region</text>
+<path d="M190 168 C230 150 250 120 262 104" fill="none" stroke="#b8944d" stroke-width="2" stroke-dasharray="1 0"></path>
+<circle cx="190" cy="170" r="5" fill="#0c2927"></circle><text x="178" y="192" font-family="IBM Plex Sans" font-size="11" fill="#0b171b">Makkah</text>
+<circle cx="262" cy="102" r="5" fill="#0c2927"></circle><text x="272" y="98" font-family="IBM Plex Sans" font-size="11" fill="#0b171b">Madinah</text>
+</svg>
+<div style="padding: 24px;">
+<p style="margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">EXPLORE · ATLAS</p>
+<h3 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600;">Places as precise as the evidence allows</h3>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 20px; color: #55635f;">Points where a location is established. Hatched regions where it is not. Nothing pinned that cannot be.</p>
+</div>
+</a>
+
+<div style="flex: 1 1 280px; min-width: 0; border-top: 2px solid #0c2927; padding-top: 20px;">
+<p style="margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">READ · HADITH LIBRARY</p>
+<h3 style="margin: 0 0 16px; font-size: 18px; line-height: 26px; font-weight: 600;">Four collections, graded per narration</h3>
+<ul style="list-style: none; margin: 0; padding: 0;">
+<sc-for list="{{collections}}" as="c" hint-placeholder-count="4">
+<li style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid #d9d2c3;"><span style="font-size: 15px;">{{c.en}}</span><span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 17px; color: #3d5a4e;">{{c.ar}}</span></li>
+</sc-for>
+</ul>
+<p style="margin: 12px 0 0; font-size: 13px; color: #55635f;">Each narration shows its grade and the named grader.</p>
+</div>
+
+<div style="flex: 1 1 280px; min-width: 0; background: #dce5df; border-radius: 8px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+<div>
+<p style="margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #3d5a4e;">PRACTICE · ASMA AL HUSNA</p>
+<h3 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; color: #0b171b;">The Most Beautiful Names</h3>
+</div>
+<p dir="rtl" lang="ar" style="margin: 0; font-family: 'Amiri', serif; font-size: 52px; line-height: 1.6; color: #0c2927; text-align: center;">ٱلرَّحْمَٰن</p>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #3d5a4e;">Ar-Rahman · its occurrences in the Quran, sourced explanations and related du'a.</p>
+</div>
+</div>
+</section>
+
+<!-- D. Connected knowledge -->
+<section style="background: #efe9dc; border-top: 1px solid #d9d2c3; border-bottom: 1px solid #d9d2c3;">
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center;">
+<div style="flex: 1 1 320px; min-width: 0; max-width: 420px;">
+<p style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #7a5a1e;">CONNECTED KNOWLEDGE</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 44px; line-height: 50px; font-weight: 500; letter-spacing: -0.01em;">One verse, everything it touches.</h2>
+<p style="margin: 24px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 32px;">Every line in the graph carries its own evidence. Where nothing approved exists yet, the graph shows the gap instead of filling it.</p>
+<p style="margin: 20px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #7a5a1e; border: 1px dashed #7a5a1e; border-radius: 2px; padding: 2px 8px;">DEMO · relationships load from approved data</p>
+</div>
+<div role="img" aria-label="Knowledge graph centred on Quran 11:44, linked to Prophet Nuh, the Flood, the place Al-Judi (disputed location), a pending scholarly explanation and no linked Hadith yet." style="flex: 999 1 560px; min-width: 0; position: relative; height: 440px; background: #fffdf8; border: 1px solid #d9d2c3; border-radius: 8px;">
+<svg aria-hidden="true" viewBox="0 0 760 440" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+<g stroke="#5e716d" stroke-width="1.2" fill="none">
+<path d="M380 220 L150 90"></path><path d="M380 220 L610 90"></path><path d="M380 220 L140 350"></path>
+<path d="M380 220 L620 350" stroke-dasharray="5 4"></path><path d="M380 220 L380 400" stroke-dasharray="2 4" stroke="#55635f"></path>
+</g>
+</svg>
+<div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #0c2927; color: #f7f3ea; border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 170px;">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #a8beb2;">Q 11:44 · Hud</p>
+<p style="margin: 4px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 18px;">The Ark comes to rest</p>
+</div>
+<div style="position: absolute; left: 8%; top: 12%; background: #fffdf8; border: 1px solid #6e7e79; border-radius: 999px; padding: 8px 16px; font-size: 14px;"><span style="color: #55635f; font-size: 12px;">Prophet ·</span> Nuh</div>
+<div style="position: absolute; right: 8%; top: 12%; background: #fffdf8; border: 1px solid #6e7e79; border-radius: 4px; padding: 8px 16px; font-size: 14px;"><span style="color: #55635f; font-size: 12px;">Event ·</span> The Flood</div>
+<div style="position: absolute; left: 6%; bottom: 12%; background: #fffdf8; border: 1px solid #6e7e79; border-radius: 4px; padding: 8px 16px; font-size: 14px;"><span style="color: #55635f; font-size: 12px;">Place ·</span> Al-Judi <span style="display: block; font-size: 12px; color: #7a4e00;">◆ location disputed</span></div>
+<div style="position: absolute; right: 6%; bottom: 12%; background: #fffdf8; border: 1px dashed #6e7e79; border-radius: 4px; padding: 8px 16px; font-size: 14px;"><span style="color: #55635f; font-size: 12px;">Tafsir ·</span> [Scholar name] <span style="display: block; font-size: 12px; color: #1f4e79;">In scholarly review</span></div>
+<div style="position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); border: 1px dashed #6e7e79; border-radius: 4px; padding: 6px 14px; font-size: 13px; color: #55635f; background: #efe9dc;">? Hadith — none linked yet</div>
+</div>
+</div>
+</section>
+
+<!-- E. Evidence -->
+<section style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 96px 32px;">
+<div style="display: flex; flex-wrap: wrap; gap: 48px;">
+<div style="flex: 1 1 320px; min-width: 0; max-width: 420px;">
+<p style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #7a5a1e;">METHODOLOGY</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 44px; line-height: 50px; font-weight: 500; letter-spacing: -0.01em;">Six kinds of knowing, never blurred.</h2>
+<p style="margin: 24px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 32px;">Each claim on QITL carries one of these marks, a word and a visible reference. Colour is never the only signal.</p>
+<a href="#method" style="display: inline-block; margin-top: 24px; font-weight: 600;">Read the source policy</a>
+</div>
+<ol style="flex: 999 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid #0b171b;">
+<sc-for list="{{evidence}}" as="e" hint-placeholder-count="6">
+<li style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #d9d2c3;">
+<span style="flex: 0 0 180px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: {{e.color}};"><span aria-hidden="true" style="font-size: 16px; width: 16px; text-align: center;">{{e.mark}}</span>{{e.label}}</span>
+<span style="flex: 1 1 260px; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 28px;">{{e.phrase}}</span>
+<span style="flex: 0 1 220px; font-size: 14px; line-height: 20px; color: #55635f;">{{e.note}}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<!-- F. Community -->
+<section style="border-top: 1px solid #d9d2c3;">
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 48px;">
+<div style="flex: 1 1 380px; min-width: 0;">
+<p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">COMMUNITY</p>
+<h2 style="margin: 0 0 24px; font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; line-height: 40px; font-weight: 600;">Questions answered by reviewed scholars, kept apart from discussion.</h2>
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<div style="border: 1px solid #d9d2c3; background: #fffdf8; border-radius: 8px; padding: 20px;">
+<p style="margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px;"><span style="font-weight: 600; color: #1d5c73; border: 1px solid #1d5c73; border-radius: 2px; padding: 0 6px;">✓ Reviewed answer</span><span style="color: #55635f;">Answered by [Scholar name] · second review by [Scholar name]</span></p>
+<p style="margin: 0; font-size: 16px;">[Question title from the scholarly questions queue]</p>
+</div>
+<div style="border: 1px solid #d9d2c3; background: transparent; border-radius: 8px; padding: 20px;">
+<p style="margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px;"><span style="font-weight: 600; color: #55635f; border: 1px solid #6e7e79; border-radius: 2px; padding: 0 6px;">Community discussion</span><span style="color: #55635f;">Opinions of members · not a ruling</span></p>
+<p style="margin: 0; font-size: 16px;">[Discussion title]</p>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+<div style="border-top: 2px solid #0c2927; padding-top: 20px;">
+<h3 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600;">Your library, when you want one</h3>
+<p style="margin: 8px 0 0; color: #55635f;">Reading never needs an account. Sign in only to keep bookmarks, private notes and your place across devices. Export or delete everything at any time.</p>
+</div>
+<div style="border-top: 1px solid #d9d2c3; padding-top: 20px;">
+<h3 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600;">Learning partners</h3>
+<p style="margin: 8px 0 0; color: #55635f;">Verified institutions teaching with QITL. Credentials are shown only after verification.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<a href="#questions" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid #0c2927; color: #0c2927; border-radius: 4px; font-weight: 600; font-size: 15px; text-decoration: none;">Browse questions</a>
+<a href="#library" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: #0c2927; font-weight: 500; font-size: 15px;">Open my library</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- G. Footer -->
+<footer style="background: #0c2927; color: #f7f3ea;">
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 64px 32px 40px;">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between;">
+<div style="flex: 1 1 280px; max-width: 360px;">
+<p style="margin: 0; font-weight: 600; letter-spacing: 0.06em;">QITL · Quran in Timeline</p>
+<p style="margin: 12px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; line-height: 30px;">Explore the story. Follow the evidence.</p>
+</div>
+<div style="flex: 2 1 480px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;">
+<sc-for list="{{footer}}" as="f" hint-placeholder-count="3">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px;">
+<sc-for list="{{f}}" as="l" hint-placeholder-count="3">
+<li><a href="#" style="color: #dce5df; font-size: 14px; text-decoration: none; display: inline-block; padding: 6px 0;">{{l}}</a></li>
+</sc-for>
+</ul>
+</sc-for>
+</div>
+</div>
+<div style="margin-top: 48px; padding-top: 24px; border-top: 1px solid #1a4a45; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 13px; color: #a8beb2;">
+<span>[Institutional details · verified information only]</span>
+<div style="display: flex; gap: 4px;" role="group" aria-label="Language">
+<button type="button" aria-pressed="true" style="min-height: 36px; padding: 0 12px; background: #f7f3ea; color: #0c2927; border: 0; border-radius: 4px; font: inherit; font-weight: 600; cursor: pointer;">English</button>
+<button type="button" lang="ar" style="min-height: 36px; padding: 0 12px; background: transparent; color: #f7f3ea; border: 1px solid #3d5a4e; border-radius: 4px; font-family: 'IBM Plex Sans Arabic', sans-serif; cursor: pointer;">العربية</button>
+<button type="button" lang="ur" style="min-height: 36px; padding: 0 12px; background: transparent; color: #f7f3ea; border: 1px solid #3d5a4e; border-radius: 4px; font-family: 'Noto Naskh Arabic', serif; cursor: pointer;">اردو</button>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const AS = 'عليه السلام';
+    return {
+      nav: [{label:'Read'},{label:'Explore'},{label:'Understand'},{label:'Practice'},{label:'Community'},{label:'My library'}],
+      heroStops: [
+        {n:'01', name:'Adam', hon:AS},
+        {n:'02', name:'Nuh', hon:AS},
+        {n:'03', name:'Ibrahim', hon:AS},
+        {n:'04', name:'Musa', hon:AS},
+        {n:'05', name:'Isa', hon:AS}
+      ],
+      journey: [
+        {era:'THE BEGINNING', name:'Adam', hon:AS, line:'The creation of the first human, and his placement on earth.', ev:'Quran', ref:'Q 2:30–39', when:'Relative order · date unknown', dot:'#3ddc97'},
+        {era:'THE CALL', name:'Nuh', hon:AS, line:'Calls his people to worship Allah alone; the Ark and the Flood.', ev:'Quran', ref:'Q 71 · Q 11:25–49', when:'Relative order · date unknown', dot:'#3ddc97'},
+        {era:'THE HOUSE', name:'Ibrahim', hon:AS, line:'Rejects the idols of his people; with Ismail raises the foundations of the House.', ev:'Quran', ref:'Q 2:127', when:'Relative order · date unknown', dot:'#2cc4b4'},
+        {era:'THE EXODUS', name:'Musa', hon:AS, line:'Sent to Pharaoh with clear signs; leads the Children of Israel out.', ev:'Quran', ref:'Surah Ta-Ha (20)', when:'Relative order · date unknown', dot:'#2cc4b4'},
+        {era:'THE FINAL MESSAGE', name:'Muhammad', hon:'ﷺ', line:'Revelation begins near Makkah; the migration to Madinah follows.', ev:'Quran · Hadith', ref:'Q 96:1–5', when:'≈ Historians estimate c. 610 CE', dot:'#d9b56a'}
+      ],
+      index: [
+        {label:'READ', items:['Quran','Hadith','Stories',"Qira'at"]},
+        {label:'EXPLORE', items:['Prophets','Timeline','Atlas','Genealogy']},
+        {label:'UNDERSTAND', items:['Tafsir','Creation Atlas','Quran and Science','Scriptures']},
+        {label:'PRACTICE', items:['Asma Al Husna','Guidance','Shifa','Life Through Ages']}
+      ],
+      collections: [
+        {en:'Sahih al-Bukhari', ar:'صحيح البخاري'},
+        {en:'Sahih Muslim', ar:'صحيح مسلم'},
+        {en:"Jami' at-Tirmidhi", ar:'جامع الترمذي'},
+        {en:'Sunan Ibn Majah', ar:'سنن ابن ماجه'}
+      ],
+      evidence: [
+        {mark:'✦', label:'Revelation', color:'#0c2927', phrase:'“The Quran states…”', note:'Canonical text, cited to surah and ayah.'},
+        {mark:'●', label:'Authenticated Hadith', color:'#3d5a4e', phrase:'“An authentic narration reports…”', note:'Grade and named grader on every narration.'},
+        {mark:'◐', label:'Scholarly interpretation', color:'#7a5a1e', phrase:'“Scholars explain…”', note:'Attributed to a named scholar and work.'},
+        {mark:'≈', label:'Historical estimate', color:'#5e716d', phrase:'“Historians estimate…”', note:'Shown as a range, never a false exact date.'},
+        {mark:'◆', label:'Disputed', color:'#7a4e00', phrase:'“Scholars differ…”', note:'Each position shown with its source.'},
+        {mark:'?', label:'Unknown', color:'#55635f', phrase:'“This is not known.”', note:'A designed state, not a missing field.'}
+      ],
+      footer: [
+        ['About','Methodology','Source policy','Scholarly review'],
+        ['Corrections','Accessibility','Contact'],
+        ['Privacy','Terms','Design system']
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

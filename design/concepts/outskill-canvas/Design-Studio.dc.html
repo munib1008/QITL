@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OUTSKILL Design Studio — evidence system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Arabic:wght@400;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Naskh+Arabic:wght@400;600&amp;family=Noto+Nastaliq+Urdu&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap">
+<style>body{margin:0}a{color:#0c2927}a:hover{color:#3d5a4e}</style>
+</helmet>
+<div style="width: 1280px; height: 1240px; box-sizing: border-box; padding: 56px 64px; background: #f7f3ea; color: #0b171b; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 48px;">
+<header style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #0b171b; padding-bottom: 20px;">
+<div>
+<p style="margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #7a5a1e;">OUTSKILL · DESIGN STUDIO</p>
+<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 44px; line-height: 50px; font-weight: 500;">Foundations and the evidence system</h1>
+</div>
+<p style="margin: 0; max-width: 40ch; color: #55635f;">Every QITL screen is built from these. Change a token here, not in a page.</p>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px;">
+<section>
+<h2 style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">PALETTE</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
+<sc-for list="{{swatches}}" as="s" hint-placeholder-count="6">
+<div style="border: 1px solid #d9d2c3; border-radius: 4px; overflow: hidden; background: #fffdf8;">
+<div style="height: 72px; background: {{s.hex}};"></div>
+<div style="padding: 8px 10px;"><p style="margin: 0; font-weight: 600;">{{s.name}}</p><p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #55635f;">{{s.hex}} · {{s.role}}</p></div>
+</div>
+</sc-for>
+</div>
+</section>
+<section>
+<h2 style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">TYPE</h2>
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; line-height: 40px; font-weight: 500;">Explore the story. <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #55635f;">Source Serif 4 · display</span></p>
+<p style="margin: 0; font-size: 16px;">Translations show translator and edition. <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #55635f;">IBM Plex Sans · body</span></p>
+<p dir="rtl" lang="ar" style="margin: 0; font-family: 'Amiri Quran', 'Amiri', serif; font-size: 30px; line-height: 2.1; text-align: right;">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ <span dir="ltr" lang="en" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #55635f;">Amiri Quran · quran-ayah</span></p>
+<p dir="rtl" lang="ar" style="margin: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 16px; line-height: 28px; text-align: right;">استكشف القصة. تتبّع الدليل. <span dir="ltr" lang="en" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #55635f;">Plex Sans Arabic · arabic-ui</span></p>
+<p dir="rtl" lang="ur" style="margin: 0; font-family: 'Noto Nastaliq Urdu', serif; font-size: 17px; line-height: 2.2; text-align: right;">قرآن ٹائم لائن میں <span dir="ltr" lang="en" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #55635f;">Noto Nastaliq Urdu · urdu-ui</span></p>
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px;">Q 1:1 · Bukhari No. — <span style="color: #55635f;">· IBM Plex Mono · reference</span></p>
+</div>
+</section>
+</div>
+
+<section>
+<h2 style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">EVIDENCE LABELS · WORD + MARK + BORDER, NEVER COLOUR ALONE</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<sc-for list="{{evidence}}" as="e" hint-placeholder-count="6">
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border: 1px {{e.border}} {{e.c}}; border-radius: 2px; color: {{e.c}}; font-size: 13px; font-weight: 600; background: #fffdf8;"><span aria-hidden="true" style="font-size: 15px;">{{e.mark}}</span>{{e.label}}</span>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px;">
+<sc-for list="{{pub}}" as="p" hint-placeholder-count="5">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: {{p.c}};"><span aria-hidden="true" style="width: 8px; height: 8px; border: 1.5px solid {{p.c}}; border-radius: {{p.shape}};"></span>{{p.label}}</span>
+</sc-for>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #0c2927; background: #dce5df; border-radius: 2px; padding: 1px 6px;">Q 11:44</span>
+<span style="font-size: 13px; font-weight: 600; color: #7a5a1e; border: 1px dashed #7a5a1e; border-radius: 2px; padding: 0 6px;">DEMO</span>
+</div>
+</section>
+
+<section>
+<h2 style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">HONEST STATES</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;">
+<sc-for list="{{states}}" as="s" hint-placeholder-count="4">
+<div style="border: 1px {{s.border}} {{s.c}}; border-radius: 8px; padding: 20px; background: #fffdf8; display: flex; flex-direction: column; gap: 8px; min-height: 160px;">
+<p style="margin: 0; font-weight: 600; color: {{s.c}};">{{s.title}}</p>
+<p style="margin: 0; color: #55635f;">{{s.body}}</p>
+<span style="margin-top: auto; align-self: flex-start; font-size: 13px; font-weight: 600; color: #0c2927; text-decoration: underline;">{{s.action}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section>
+<h2 style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">CONTROLS</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+<button type="button" style="min-height: 40px; padding: 0 18px; border: 0; border-radius: 4px; background: #0c2927; color: #f7f3ea; font: inherit; font-weight: 600;">Primary</button>
+<button type="button" style="min-height: 40px; padding: 0 18px; border: 1px solid #0c2927; border-radius: 4px; background: transparent; color: #0c2927; font: inherit; font-weight: 600;">Secondary</button>
+<button type="button" style="min-height: 40px; padding: 0 18px; border: 0; border-radius: 4px; background: #b8944d; color: #0b171b; font: inherit; font-weight: 600;">Editorial (once per view)</button>
+<button type="button" style="min-height: 40px; padding: 0 18px; border: 1px solid #0c2927; border-radius: 4px; background: transparent; color: #0c2927; font: inherit; font-weight: 600; outline: 2px solid #0c2927; outline-offset: 2px;">Focus ring</button>
+<button type="button" disabled="" style="min-height: 40px; padding: 0 18px; border: 0; border-radius: 4px; background: #0c2927; color: #f7f3ea; font: inherit; font-weight: 600; opacity: 0.45; cursor: not-allowed;">Disabled · with reason</button>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600;">Field label<input type="text" placeholder="Placeholder" style="height: 40px; border: 1px solid #6e7e79; border-radius: 4px; padding: 0 10px; font: inherit; font-weight: 400; background: #fffdf8; width: 220px;"></label>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      swatches: [
+        { name: 'Evergreen', hex: '#0C2927', role: 'brand' }, { name: 'Deep Ink', hex: '#0B171B', role: 'ink' },
+        { name: 'Ivory', hex: '#F7F3EA', role: 'surface' }, { name: 'Brass', hex: '#B8944D', role: 'accent fill' },
+        { name: 'Sage', hex: '#A8BEB2', role: 'regions' }, { name: 'Slate', hex: '#5E716D', role: 'estimate' }
+      ],
+      evidence: [
+        { label: 'Quran', mark: '✦', c: '#0c2927', border: 'solid' },
+        { label: 'Authenticated Hadith', mark: '●', c: '#3d5a4e', border: 'solid' },
+        { label: 'Scholarly interpretation', mark: '◐', c: '#7a5a1e', border: 'solid' },
+        { label: 'Historical estimate', mark: '≈', c: '#5e716d', border: 'dashed' },
+        { label: 'Disputed', mark: '◆', c: '#7a4e00', border: 'dashed' },
+        { label: 'Unknown', mark: '?', c: '#55635f', border: 'dotted' }
+      ],
+      pub: [
+        { label: 'Draft', c: '#5e716d', shape: '0' }, { label: 'In review', c: '#1f4e79', shape: '50%' },
+        { label: 'Blocked', c: '#a3360f', shape: '1px' }, { label: 'Published', c: '#1d5c73', shape: '50%' },
+        { label: 'Licence pending', c: '#7a4e00', shape: '0' }
+      ],
+      states: [
+        { title: 'Awaiting scholarly review', body: 'This explanation is written and waiting for a named reviewer.', action: 'Read the review policy', c: '#1f4e79', border: 'solid' },
+        { title: 'Licence pending', body: 'This translation will appear once its licence is confirmed.', action: 'See available translations', c: '#7a4e00', border: 'solid' },
+        { title: 'This is not known', body: 'No reliable source gives a date for this event.', action: 'How QITL handles unknowns', c: '#55635f', border: 'dashed' },
+        { title: 'Could not load', body: 'The connection to the library failed. Nothing was lost.', action: 'Retry', c: '#a3360f', border: 'solid' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

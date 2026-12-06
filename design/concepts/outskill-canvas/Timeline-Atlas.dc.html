@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QITL — Timeline and Atlas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Naskh+Arabic:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0c2927}a:hover{color:#3d5a4e}
+:focus-visible{outline:2px solid #0c2927;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: #f7f3ea; color: #0b171b; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; overflow: hidden;">
+
+<header style="flex: none; display: flex; align-items: center; gap: 24px; padding: 16px 32px; border-bottom: 1px solid #d9d2c3; background: #fffdf8;">
+<div>
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">EXPLORE</p>
+<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; line-height: 36px; font-weight: 600;">Timeline and Atlas</h1>
+</div>
+<div role="group" aria-label="Evidence filter" style="margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+<span style="font-size: 13px; color: #55635f;">Show</span>
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{f.sel}}" onClick="{{f.pick}}" style="{{f.style}}"><span aria-hidden="true">{{f.mark}}</span>{{f.label}}</button>
+</sc-for>
+</div>
+<div role="group" aria-label="View" style="display: flex; border: 1px solid #6e7e79; border-radius: 4px; overflow: hidden;">
+<button type="button" aria-pressed="true" style="min-height: 36px; padding: 0 14px; border: 0; background: #0c2927; color: #f7f3ea; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;">Split</button>
+<button type="button" style="min-height: 36px; padding: 0 14px; border: 0; background: transparent; font: inherit; font-size: 13px; cursor: pointer;">List view</button>
+</div>
+</header>
+
+<!-- Timeline -->
+<section aria-label="Timeline" style="flex: none; padding: 20px 32px 16px; border-bottom: 1px solid #d9d2c3; background: #f7f3ea;">
+<div style="display: flex; gap: 0; align-items: stretch;">
+<div style="flex: 5; min-width: 0; padding-right: 24px;">
+<p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #3d5a4e;">RELATIVE ORDER · NO DATES ASSIGNED</p>
+<div style="position: relative; height: 92px;">
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 14px; height: 0; border-top: 2px dashed #a8beb2;"></span>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; position: relative;">
+<sc-for list="{{relative}}" as="e" hint-placeholder-count="5">
+<li style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 110px;">
+<button type="button" onClick="{{e.pick}}" aria-pressed="{{e.sel}}" aria-label="{{e.aria}}" style="{{e.dotStyle}}"></button>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 20px; text-align: center;">{{e.name}}</span>
+<span style="font-size: 12px; color: #55635f;">{{e.sub}}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</div>
+<div aria-hidden="true" style="width: 1px; background: #b8944d; margin: 0 8px; position: relative;"><span style="position: absolute; top: -4px; left: 50%; transform: translateX(-50%) rotate(45deg); width: 8px; height: 8px; background: #b8944d;"></span></div>
+<div style="flex: 4; min-width: 0; padding-left: 24px;">
+<p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #7a5a1e;">DATED HISTORY · CE</p>
+<div style="position: relative; height: 92px;">
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 14px; height: 2px; background: #b8944d;"></span>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 18px; display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #55635f;"><span>560</span><span>580</span><span>600</span><span>620</span><span>640</span></div>
+<sc-for list="{{dated}}" as="e" hint-placeholder-count="4">
+<div style="{{e.pos}}">
+<button type="button" onClick="{{e.pick}}" aria-pressed="{{e.sel}}" aria-label="{{e.aria}}" style="{{e.dotStyle}}"></button>
+<span style="font-size: 13px; line-height: 16px; text-align: center; white-space: nowrap;">{{e.name}}</span>
+<span style="font-size: 11px; color: #55635f; white-space: nowrap;">{{e.sub}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="width: 150px; flex: none; padding-left: 24px; border-left: 1px solid #d9d2c3; display: flex; flex-direction: column; justify-content: center;">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">THE LAST HOUR</p>
+<p style="margin: 4px 0 0; font-size: 13px; line-height: 18px; color: #55635f;">Its time is known only to Allah. No date is shown.</p>
+</div>
+</div>
+</section>
+
+<!-- Map + detail -->
+<div style="flex: 1; min-height: 0; display: flex;">
+<section aria-label="Atlas" style="flex: 1; min-width: 0; position: relative; background: #efe9dc;">
+<svg role="img" aria-label="{{mapAria}}" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+<defs><pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v7" stroke="#5e716d" stroke-width="1"></path></pattern></defs>
+<g fill="none" stroke="#d9d2c3" stroke-width="1.2">
+<path d="M60 520 C120 430 170 380 240 330 S360 230 420 160 S520 60 600 20"></path>
+<path d="M900 300 C820 320 760 360 700 420 S620 500 600 520"></path>
+<path d="M300 0 C340 40 420 70 520 60 S700 30 900 70"></path>
+</g>
+<g font-family="IBM Plex Sans" font-size="12" fill="#55635f"><text x="120" y="470">Red Sea</text><text x="640" y="250">Arabian Peninsula</text></g>
+<sc-if value="{{showRegion}}" hint-placeholder-val="{{ true }}">
+<ellipse cx="640" cy="80" rx="110" ry="46" fill="url(#hx)" stroke="#5e716d" stroke-width="1.2" stroke-dasharray="5 4" opacity="{{regionOpacity}}"></ellipse>
+<text x="640" y="146" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#0b171b">Al-Judi · location disputed</text>
+</sc-if>
+<path d="M330 400 C360 340 380 300 395 262" fill="none" stroke="#b8944d" stroke-width="{{routeWidth}}" opacity="{{routeOpacity}}"></path>
+<circle cx="330" cy="402" r="7" fill="#0c2927" stroke="#fffdf8" stroke-width="2"></circle>
+<text x="344" y="420" font-family="IBM Plex Sans" font-size="13" fill="#0b171b">Makkah</text>
+<circle cx="395" cy="260" r="7" fill="#0c2927" stroke="#fffdf8" stroke-width="2"></circle>
+<text x="409" y="258" font-family="IBM Plex Sans" font-size="13" fill="#0b171b">Madinah</text>
+</svg>
+<div style="position: absolute; left: 16px; top: 16px; background: #fffdf8; border: 1px solid #d9d2c3; border-radius: 4px; padding: 6px 10px; font-size: 12px; color: #7a5a1e; font-weight: 600;">DEMO · schematic, basemap loads via MapLibre</div>
+<div style="position: absolute; right: 16px; top: 16px; display: flex; flex-direction: column; gap: 4px;">
+<button type="button" aria-label="Zoom in" style="width: 40px; height: 40px; background: #fffdf8; border: 1px solid #6e7e79; border-radius: 4px; font-size: 18px; cursor: pointer;">+</button>
+<button type="button" aria-label="Zoom out" style="width: 40px; height: 40px; background: #fffdf8; border: 1px solid #6e7e79; border-radius: 4px; font-size: 18px; cursor: pointer;">−</button>
+<button type="button" aria-label="Fullscreen map" style="width: 40px; height: 40px; background: #fffdf8; border: 1px solid #6e7e79; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0b171b" stroke-width="1.5" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></button>
+</div>
+<div style="position: absolute; left: 16px; bottom: 16px; background: #fffdf8; border: 1px solid #d9d2c3; border-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 12px;">
+<span style="display: flex; align-items: center; gap: 8px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #0c2927;"></span>Established place</span>
+<span style="display: flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 10px; border: 1px dashed #5e716d; background: repeating-linear-gradient(45deg, #5e716d 0 1px, transparent 1px 4px);"></span>Approximate or disputed region</span>
+<span style="display: flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 2px; background: #b8944d;"></span>Route</span>
+<span style="display: flex; align-items: center; gap: 8px;"><span style="width: 10px; text-align: center; font-weight: 600;">?</span>Location not known — listed, not mapped</span>
+</div>
+<p style="position: absolute; right: 16px; bottom: 8px; margin: 0; font-size: 11px; color: #55635f;">[Basemap attribution]</p>
+</section>
+
+<aside aria-label="Selected event" style="width: 420px; flex: none; border-left: 1px solid #d9d2c3; background: #fffdf8; padding: 28px; overflow: auto; display: flex; flex-direction: column; gap: 16px;">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">{{sel.kind}}</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; line-height: 40px; font-weight: 600;">{{sel.title}}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<span style="display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 600; color: {{sel.evColor}}; border: 1px solid {{sel.evColor}}; border-radius: 2px; padding: 1px 8px;"><span aria-hidden="true">{{sel.evMark}}</span>{{sel.ev}}</span>
+<span style="font-size: 13px; color: #55635f; border: 1px solid #d9d2c3; border-radius: 2px; padding: 1px 8px;">{{sel.when}}</span>
+</div>
+<p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; line-height: 30px;">{{sel.body}}</p>
+<dl style="margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 8px 12px; font-size: 14px; border-top: 1px solid #d9d2c3; padding-top: 16px;">
+<dt style="color: #55635f;">Place</dt><dd style="margin: 0;">{{sel.place}}</dd>
+<dt style="color: #55635f;">Sources</dt><dd style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px;">{{sel.ref}}</dd>
+<dt style="color: #55635f;">Review</dt><dd style="margin: 0;">{{sel.review}}</dd>
+</dl>
+<a href="Story.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: #0c2927; color: #f7f3ea; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 14px;">Read the story</a>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 'hijra', hide: {} }; }
+  renderVals() {
+    const { sel, hide } = this.state;
+    const EV = {
+      quran: { ev: 'Quran', evMark: '✦', evColor: '#0c2927' },
+      est: { ev: 'Historical estimate', evMark: '≈', evColor: '#5e716d' },
+      disp: { ev: 'Disputed', evMark: '◆', evColor: '#7a4e00' },
+      unk: { ev: 'Unknown', evMark: '?', evColor: '#55635f' }
+    };
+    const events = {
+      adam: { kind: 'PROPHET · RELATIVE ORDER', title: 'Adam', when: 'Date unknown', place: 'Not known · listed, not mapped', ref: 'Q 2:30–39', review: 'Approved', body: 'The Quran describes the creation of Adam and his placement on earth. No date or location is assigned.', ...EV.quran },
+      nuh: { kind: 'PROPHET · RELATIVE ORDER', title: 'Nuh and the Ark', when: 'Date unknown', place: 'Al-Judi — scholars differ on its location; shown as a region', ref: 'Q 11:25–49 · Q 11:44', review: 'Approved', body: 'The Quran states that the Ark came to rest on al-Judi. Its exact location is disputed, so the atlas shows a region, not a point.', ...EV.disp },
+      ibrahim: { kind: 'PROPHET · RELATIVE ORDER', title: 'Ibrahim and Ismail', when: 'Date unknown', place: 'Makkah', ref: 'Q 2:127', review: 'Approved', body: 'The Quran states that Ibrahim and Ismail raised the foundations of the House.', ...EV.quran },
+      musa: { kind: 'PROPHET · RELATIVE ORDER', title: 'Musa', when: 'Date unknown', place: '[Pending · in scholarly review]', ref: 'Surah Ta-Ha (20)', review: 'In scholarly review', body: 'Places for this chapter are awaiting review and are not mapped yet.', ...EV.quran },
+      isa: { kind: 'PROPHET · RELATIVE ORDER', title: 'Isa', when: 'Date unknown', place: '[Pending · in scholarly review]', ref: 'Surah Maryam (19)', review: 'In scholarly review', body: 'Places for this chapter are awaiting review and are not mapped yet.', ...EV.quran },
+      birth: { kind: 'EVENT · DATED', title: 'Birth of Muhammad ﷺ', when: 'c. 570 CE', place: 'Makkah', ref: '[Historical source]', review: 'Approved', body: 'Historians estimate the year of birth at around 570 CE.', ...EV.est },
+      rev: { kind: 'EVENT · DATED', title: 'The first revelation', when: 'c. 610 CE', place: 'Cave of Hira, near Makkah', ref: 'Q 96:1–5', review: 'Approved', body: 'The Quran preserves the first verses revealed. Historians estimate the year at around 610 CE.', ...EV.est },
+      hijra: { kind: 'EVENT · DATED', title: 'The Hijra', when: '622 CE · 1 AH', place: 'Makkah → Madinah', ref: '[Historical source] · [Hadith ref]', review: 'Approved', body: 'The Prophet ﷺ migrates from Makkah to Madinah. The Islamic calendar is counted from this year.', ...EV.quran, ev: 'Historical record', evMark: '●', evColor: '#3d5a4e' }
+    };
+    const dot = (on, dashed) => 'width: 28px; height: 28px; border-radius: 50%; cursor: pointer; padding: 0; ' + (on ? 'background: #0c2927; border: 6px solid #dce5df; box-shadow: 0 0 0 1px #0c2927;' : 'background: #fffdf8; border: 2px ' + (dashed ? 'dashed' : 'solid') + ' #0c2927;');
+    const mk = (id, name, sub) => ({ name, sub, sel: sel === id ? 'true' : 'false', aria: name + ', ' + sub, dotStyle: dot(sel === id, false), pick: () => this.setState({ sel: id }) });
+    const datedPos = (year) => 'position: absolute; top: 0; left: calc(' + ((year - 560) / 80 * 100) + '% - 40px); width: 80px; display: flex; flex-direction: column; align-items: center; gap: 22px;';
+    const filters = [['quran','Quran','✦'],['est','Estimates','≈'],['disp','Disputed','◆'],['unk','Unknown','?']];
+    return {
+      filters: filters.map(([id, label, mark]) => ({ label, mark, sel: hide[id] ? 'false' : 'true', pick: () => this.setState({ hide: { ...hide, [id]: !hide[id] } }), style: 'display: inline-flex; gap: 6px; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 2px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; ' + (hide[id] ? 'background: transparent; color: #55635f; border: 1px dashed #6e7e79; text-decoration: line-through;' : 'background: #dce5df; color: #0b171b; border: 1px solid #3d5a4e;') })),
+      relative: [mk('adam','Adam','order only'), mk('nuh','Nuh','order only'), mk('ibrahim','Ibrahim','order only'), mk('musa','Musa','order only'), mk('isa','Isa','order only')],
+      dated: [['birth','Birth ﷺ','≈ c. 570',570],['rev','First revelation','≈ c. 610',610],['hijra','Hijra','622',622]].map(([id,name,sub,y]) => ({ ...mk(id, name, sub), pos: datedPos(y) })),
+      sel: events[sel],
+      showRegion: !hide.disp,
+      regionOpacity: sel === 'nuh' ? '1' : '0.45',
+      routeWidth: sel === 'hijra' ? '3' : '1.5',
+      routeOpacity: sel === 'hijra' ? '1' : '0.5',
+      mapAria: 'Schematic map showing Makkah and Madinah as established places, the Hijra route between them, and Al-Judi as a disputed region. Selected: ' + events[sel].title
+    };
+  }
+}
+</script>
+</body>
+</html>
