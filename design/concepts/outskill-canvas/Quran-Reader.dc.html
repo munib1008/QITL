@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QITL — Quran reader</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Amiri:wght@400;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Noto+Naskh+Arabic:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0c2927}a:hover{color:#3d5a4e}
+:focus-visible{outline:2px solid #0c2927;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: #f7f3ea; color: #0b171b; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; overflow: hidden;">
+
+<header style="height: 64px; flex: none; display: flex; align-items: center; gap: 24px; padding: 0 24px; border-bottom: 1px solid #d9d2c3; background: #fffdf8;">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0b171b;"><img src="/_blob/0f35333e7207124e9ce68a9937b49cd0" alt="QITL logo" width="28" height="28" style="display: block; width: 28px; height: 28px; object-fit: contain;"><span style="font-weight: 600; letter-spacing: 0.06em; font-size: 14px;">QITL</span></a>
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #55635f; display: flex; gap: 8px;"><a href="Main.dc.html" style="color: #55635f;">Read</a><span aria-hidden="true">/</span><span>Quran</span><span aria-hidden="true">/</span><span style="color: #0b171b; font-weight: 500;">Al-Fatihah</span></nav>
+<div role="tablist" aria-label="Reader mode" style="margin: 0 auto; display: flex; gap: 4px; background: #efe9dc; border-radius: 4px; padding: 4px;">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{m.sel}}" onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button>
+</sc-for>
+</div>
+<div role="group" aria-label="Arabic text size" style="display: flex; align-items: center; gap: 4px;">
+<span style="font-size: 13px; color: #55635f; margin-right: 4px;">Text</span>
+<sc-for list="{{sizes}}" as="s" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{s.sel}}" onClick="{{s.pick}}" style="{{s.style}}">{{s.label}}</button>
+</sc-for>
+</div>
+<button type="button" aria-label="Bookmark Al-Fatihah" style="width: 40px; height: 40px; border: 1px solid #6e7e79; border-radius: 4px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #0b171b;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"></path></svg></button>
+</header>
+
+<div style="flex: 1; min-height: 0; display: flex;">
+<!-- Surah navigation -->
+<nav aria-label="Surahs" style="width: 280px; flex: none; border-right: 1px solid #d9d2c3; display: flex; flex-direction: column; background: #f7f3ea;">
+<div style="padding: 16px; display: flex; gap: 4px; border-bottom: 1px solid #d9d2c3;">
+<button type="button" aria-pressed="true" style="flex: 1; min-height: 36px; border: 0; border-bottom: 2px solid #b8944d; background: transparent; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;">Surah</button>
+<button type="button" style="flex: 1; min-height: 36px; border: 0; border-bottom: 2px solid transparent; background: transparent; font: inherit; font-size: 13px; color: #55635f; cursor: pointer;">Juz</button>
+<button type="button" style="flex: 1; min-height: 36px; border: 0; border-bottom: 2px solid transparent; background: transparent; font: inherit; font-size: 13px; color: #55635f; cursor: pointer;">Page</button>
+</div>
+<label style="margin: 12px 16px; display: flex; align-items: center; gap: 8px; border: 1px solid #6e7e79; border-radius: 4px; padding: 0 10px; height: 40px; background: #fffdf8;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#55635f" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Filter surahs</span><input type="search" placeholder="Name or number" style="border: 0; background: transparent; font: inherit; font-size: 14px; flex: 1; min-width: 0; outline: none;"></label>
+<ol style="list-style: none; margin: 0; padding: 0 8px 16px; overflow: auto; flex: 1;">
+<sc-for list="{{surahs}}" as="s" hint-placeholder-count="12">
+<li><a href="#" style="{{s.style}}"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #55635f; width: 24px;">{{s.n}}</span><span style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 500;">{{s.en}}</span><span style="font-size: 12px; color: #55635f;">{{s.ayat}} ayat</span></span><span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 16px; color: #3d5a4e;">{{s.ar}}</span></a></li>
+</sc-for>
+</ol>
+</nav>
+
+<!-- Reading column -->
+<main style="flex: 1; min-width: 0; overflow: auto; background: #f7f3ea;">
+<div style="max-width: 760px; margin: 0 auto; padding: 40px 40px 80px;">
+<div style="text-align: center; padding-bottom: 28px; border-bottom: 1px solid #d9d2c3;">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">SURAH 1 · 7 AYAT · MAKKAN</p>
+<h1 style="margin: 8px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 44px; line-height: 50px; font-weight: 500;">Al-Fatihah</h1>
+<p dir="rtl" lang="ar" style="margin: 4px 0 0; font-family: 'Amiri', serif; font-size: 28px; color: #3d5a4e;">الفاتحة</p>
+</div>
+
+<article style="padding: 32px 0; border-bottom: 1px solid #d9d2c3; background: #dce5df; margin: 0 -24px; padding-left: 24px; padding-right: 24px; border-radius: 4px;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #3d5a4e;">1:1 · selected</span>
+<span style="display: flex; gap: 4px;">
+<button type="button" aria-label="Copy reference 1:1" style="width: 36px; height: 36px; border: 0; background: transparent; border-radius: 4px; cursor: pointer; color: #3d5a4e;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"></rect><path d="M5 15V5h10"></path></svg></button>
+<button type="button" aria-label="Add private note to 1:1" style="width: 36px; height: 36px; border: 0; background: transparent; border-radius: 4px; cursor: pointer; color: #3d5a4e;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16Z"></path></svg></button>
+</span>
+</div>
+<p dir="rtl" lang="ar" style="margin: 0; font-family: 'Amiri Quran', 'Amiri', 'Noto Naskh Arabic', serif; font-size: {{ayahSize}}; line-height: 2.1; text-align: right;">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ <span aria-label="ayah 1" style="font-family: 'Amiri', serif; font-size: 0.6em; color: #7a5a1e;">﴿١﴾</span></p>
+<sc-if value="{{showTranslationInline}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 12px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 32px; color: #3d5a4e;">[Licensed translation of 1:1] <span style="font-size: 13px; font-family: 'IBM Plex Sans', sans-serif; color: #55635f;">— [Translator], [Edition]</span></p>
+</sc-if>
+</article>
+
+<sc-for list="{{pending}}" as="p" hint-placeholder-count="6">
+<article style="padding: 24px 0; border-bottom: 1px solid #d9d2c3;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #55635f;">{{p.ref}}</span>
+<span style="font-size: 12px; color: #55635f;">Demo · canonical text loads from the checksum-validated source</span>
+</div>
+<div dir="rtl" style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px;">
+<span style="display: block; height: 18px; width: {{p.w1}}; background: #efe9dc; border-radius: 2px;"></span>
+<span style="display: block; height: 18px; width: {{p.w2}}; background: #efe9dc; border-radius: 2px;"></span>
+</div>
+</article>
+</sc-for>
+</div>
+</main>
+
+<!-- Study panel -->
+<sc-if value="{{isStudy}}" hint-placeholder-val="{{ true }}">
+<aside aria-label="Study panel for 1:1" style="width: 420px; flex: none; border-left: 1px solid #d9d2c3; background: #fffdf8; display: flex; flex-direction: column;">
+<div style="padding: 20px 24px 0;">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">STUDY · 1:1</p>
+<div role="tablist" aria-label="Study sections" style="display: flex; gap: 20px; margin-top: 12px; border-bottom: 1px solid #d9d2c3;">
+<sc-for list="{{studyTabs}}" as="t" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="padding: 24px; overflow: auto; flex: 1; display: flex; flex-direction: column; gap: 16px;">
+<sc-if value="{{tabWords}}" hint-placeholder-val="{{ true }}">
+<ol dir="rtl" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+<sc-for list="{{words}}" as="w" hint-placeholder-count="4">
+<li style="border: 1px solid #d9d2c3; border-radius: 4px; padding: 12px; text-align: center;">
+<span lang="ar" style="display: block; font-family: 'Amiri Quran', 'Amiri', serif; font-size: 28px; line-height: 2;">{{w.ar}}</span>
+<span dir="ltr" style="display: block; font-size: 13px; color: #55635f;">[Licensed gloss]</span>
+<span dir="ltr" style="display: block; margin-top: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #3d5a4e;">root <span lang="ar" dir="rtl" style="font-family: 'Noto Naskh Arabic', serif; font-size: 14px;">{{w.root}}</span></span>
+</li>
+</sc-for>
+</ol>
+<p style="margin: 0; font-size: 13px; color: #55635f;">Morphology source and licence shown on each word.</p>
+</sc-if>
+<sc-if value="{{tabTafsir}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #d9d2c3; border-radius: 8px; padding: 16px;">
+<p style="margin: 0 0 8px; display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; color: #7a5a1e;"><span aria-hidden="true">◐</span>Scholarly interpretation</p>
+<p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 28px;">[Tafsir excerpt from a licensed edition]</p>
+<p style="margin: 10px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #55635f;">[Scholar] · [Work] · vol. —, p. —</p>
+</div>
+<div style="border: 1px dashed #1f4e79; border-radius: 8px; padding: 16px; font-size: 14px; color: #1f4e79;">A second tafsir is in scholarly review and is not shown yet.</div>
+</sc-if>
+<sc-if value="{{tabTranslation}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<div style="border: 1px solid #d9d2c3; border-radius: 8px; padding: 16px;"><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px;">[Licensed translation A]</p><p style="margin: 8px 0 0; font-size: 13px; color: #55635f;">[Translator] · [Edition] · licence on file</p></div>
+<div style="border: 1px solid #d9d2c3; border-radius: 8px; padding: 16px; background: #efe9dc;"><p style="margin: 0; font-size: 14px; color: #7a4e00; font-weight: 600;">Licence pending</p><p style="margin: 4px 0 0; font-size: 13px; color: #55635f;">Translation B will appear once its licence is confirmed.</p></div>
+</div>
+</sc-if>
+<sc-if value="{{tabHadith}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #d9d2c3; border-radius: 8px; padding: 16px;">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #3d5a4e;">● Authenticated Hadith</p>
+<p style="margin: 0; font-size: 15px;">[Related narration]</p>
+<p style="margin: 8px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #55635f;">[Collection] No. — · Grade: [grade] · Grader: [named grader]</p>
+</div>
+</sc-if>
+</div>
+</aside>
+</sc-if>
+
+<!-- Explore panel -->
+<sc-if value="{{isExplore}}" hint-placeholder-val="{{ false }}">
+<aside aria-label="Explore connections for 1:1" style="width: 420px; flex: none; border-left: 1px solid #d9d2c3; background: #efe9dc; padding: 24px; display: flex; flex-direction: column; gap: 20px; overflow: auto;">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">EXPLORE · CONNECTED TO 1:1</p>
+<sc-for list="{{connections}}" as="c" hint-placeholder-count="3">
+<section>
+<h2 style="margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #55635f;">{{c.kind}}</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px;">
+<sc-for list="{{c.items}}" as="i" hint-placeholder-count="2">
+<li><a href="#" style="display: flex; justify-content: space-between; gap: 12px; align-items: center; background: #fffdf8; border: 1px solid #d9d2c3; border-radius: 4px; padding: 10px 12px; text-decoration: none; color: #0b171b; font-size: 14px;"><span>{{i.t}}</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #55635f;">{{i.r}}</span></a></li>
+</sc-for>
+</ul>
+</section>
+</sc-for>
+<div style="border: 1px dashed #6e7e79; border-radius: 4px; padding: 12px; font-size: 14px; color: #55635f;">? Places and events — none linked to this ayah.</div>
+</aside>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'study', size: 'M', tab: 'words' }; }
+  renderVals() {
+    const { mode, size, tab } = this.state;
+    const seg = (on) => 'min-height: 36px; padding: 0 16px; border: 0; border-radius: 2px; font: inherit; font-size: 14px; cursor: pointer; ' + (on ? 'background: #fffdf8; color: #0b171b; font-weight: 600; box-shadow: 0 0 0 1px #d9d2c3;' : 'background: transparent; color: #55635f; font-weight: 500;');
+    const sz = (on) => 'width: 32px; height: 32px; border-radius: 4px; font: inherit; font-size: 12px; cursor: pointer; ' + (on ? 'background: #0c2927; color: #f7f3ea; border: 1px solid #0c2927; font-weight: 600;' : 'background: transparent; color: #0b171b; border: 1px solid #6e7e79;');
+    const tb = (on) => 'border: 0; background: transparent; font: inherit; font-size: 14px; padding: 8px 0; margin-bottom: -1px; cursor: pointer; ' + (on ? 'border-bottom: 2px solid #b8944d; color: #0b171b; font-weight: 600;' : 'border-bottom: 2px solid transparent; color: #55635f;');
+    const px = { S: '26px', M: '32px', L: '40px', XL: '48px' };
+    const surahs = [
+      ['1','Al-Fatihah','الفاتحة',7],['2','Al-Baqarah','البقرة',286],['3','Al Imran','آل عمران',200],['4','An-Nisa','النساء',176],
+      ['5',"Al-Ma'idah",'المائدة',120],['6',"Al-An'am",'الأنعام',165],['7',"Al-A'raf",'الأعراف',206],['8','Al-Anfal','الأنفال',75],
+      ['9','At-Tawbah','التوبة',129],['10','Yunus','يونس',109],['11','Hud','هود',123],['12','Yusuf','يوسف',111]
+    ].map(([n,en,ar,ayat]) => ({ n, en, ar, ayat, style: 'display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 4px; text-decoration: none; color: #0b171b; ' + (n === '1' ? 'background: #dce5df;' : '') }));
+    const widths = [['92%','40%'],['70%','0%'],['84%','30%'],['96%','55%'],['88%','62%'],['94%','78%']];
+    return {
+      modes: [['read','Read'],['study','Study'],['explore','Explore']].map(([id,label]) => ({ label, sel: mode === id ? 'true' : 'false', style: seg(mode === id), pick: () => this.setState({ mode: id }) })),
+      sizes: ['S','M','L','XL'].map((s) => ({ label: s, sel: size === s ? 'true' : 'false', style: sz(size === s), pick: () => this.setState({ size: s }) })),
+      studyTabs: [['words','Words'],['translation','Translation'],['tafsir','Tafsir'],['hadith','Hadith']].map(([id,label]) => ({ label, sel: tab === id ? 'true' : 'false', style: tb(tab === id), pick: () => this.setState({ tab: id }) })),
+      ayahSize: px[size],
+      isStudy: mode === 'study', isExplore: mode === 'explore',
+      showTranslationInline: mode !== 'read' || true,
+      tabWords: tab === 'words', tabTafsir: tab === 'tafsir', tabTranslation: tab === 'translation', tabHadith: tab === 'hadith',
+      surahs,
+      pending: widths.map((w, i) => ({ ref: '1:' + (i + 2), w1: w[0], w2: w[1] })),
+      words: [{ar:'بِسْمِ',root:'س م و'},{ar:'ٱللَّهِ',root:'ا ل ه'},{ar:'ٱلرَّحْمَٰنِ',root:'ر ح م'},{ar:'ٱلرَّحِيمِ',root:'ر ح م'}],
+      connections: [
+        { kind: 'Names of Allah in this ayah', items: [{t:'Ar-Rahman', r:'Asma'},{t:'Ar-Rahim', r:'Asma'}] },
+        { kind: 'Related verses', items: [{t:'The Basmala within the letter of Sulayman', r:'Q 27:30'}] },
+        { kind: 'Prophets', items: [{t:'Sulayman', r:'via Q 27:30'}] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

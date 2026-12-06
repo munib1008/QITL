@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QITL — The story of Nuh</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Naskh+Arabic:wght@400;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0c2927}a:hover{color:#3d5a4e}
+:focus-visible{outline:2px solid #0c2927;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1500px; box-sizing: border-box; background: #f7f3ea; color: #0b171b; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; overflow: hidden;">
+
+<!-- Cover -->
+<header style="background: #0c2927; color: #f7f3ea; position: relative; overflow: hidden;">
+<svg aria-hidden="true" viewBox="0 0 1440 360" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.22;"><g fill="none" stroke="#a8beb2" stroke-width="1"><path d="M0 300 Q180 270 360 300 T720 300 T1080 300 T1440 300"></path><path d="M0 320 Q180 290 360 320 T720 320 T1080 320 T1440 320"></path><path d="M0 340 Q180 310 360 340 T720 340 T1080 340 T1440 340"></path></g><g fill="none" stroke="#b8944d" stroke-width="1"><rect x="1150" y="80" width="120" height="120"></rect><rect x="1150" y="80" width="120" height="120" transform="rotate(45 1210 140)"></rect></g></svg>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 40px 48px 64px;">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #a8beb2; display: flex; gap: 8px;"><a href="Main.dc.html" style="color: #a8beb2;">Explore</a><span aria-hidden="true">/</span><a href="#" style="color: #a8beb2;">Prophets</a><span aria-hidden="true">/</span><span style="color: #f7f3ea;">Nuh</span></nav>
+<p style="margin: 48px 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #d4b26e;">PROPHETS · STORY · 6 CHAPTERS</p>
+<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 64px; line-height: 68px; font-weight: 500; letter-spacing: -0.02em;">Nuh <span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 28px; color: #a8beb2; letter-spacing: 0;">عليه السلام</span></h1>
+<p style="margin: 16px 0 0; max-width: 56ch; font-family: 'Source Serif 4', Georgia, serif; font-size: 21px; line-height: 34px; color: #dce5df;">A prophet who called his people for a very long time, built the Ark by command, and was saved with those who believed.</p>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+<div role="radiogroup" aria-label="Reading level" style="display: flex; background: #1a4a45; border-radius: 4px; padding: 4px; gap: 4px;">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{l.sel}}" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button>
+</sc-for>
+</div>
+<span style="font-size: 14px; color: #a8beb2;">Relative order · date unknown</span>
+<button type="button" disabled="" aria-disabled="true" style="min-height: 40px; padding: 0 14px; border: 1px solid #3d5a4e; background: transparent; color: #a8beb2; border-radius: 4px; font: inherit; font-size: 14px; opacity: 0.45; cursor: not-allowed;">Listen · narration licence pending</button>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 48px; display: flex; gap: 56px;">
+<!-- Chapters -->
+<nav aria-label="Chapters" style="width: 220px; flex: none; padding-top: 48px;">
+<p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">CHAPTERS</p>
+<ol style="list-style: none; margin: 0; padding: 0; border-left: 1px solid #d9d2c3;">
+<sc-for list="{{chapters}}" as="c" hint-placeholder-count="6">
+<li><a href="#" style="{{c.style}}"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #55635f;">{{c.n}}</span>{{c.t}}</a></li>
+</sc-for>
+</ol>
+<div style="margin-top: 24px;">
+<p style="margin: 0 0 6px; font-size: 12px; color: #55635f;">Progress · this device</p>
+<div style="height: 4px; background: #efe9dc; border-radius: 2px;"><div style="width: 22%; height: 4px; background: #0c2927; border-radius: 2px;"></div></div>
+</div>
+</nav>
+
+<!-- Prose -->
+<article style="flex: 1; min-width: 0; padding-top: 48px; max-width: 68ch;">
+<div role="status" style="display: flex; gap: 12px; align-items: flex-start; border: 1px solid #1f4e79; border-radius: 4px; padding: 12px 16px; background: #fffdf8; margin-bottom: 32px;">
+<span style="font-size: 13px; font-weight: 600; color: #1f4e79; white-space: nowrap;">Draft · in scholarly review</span>
+<span style="font-size: 14px; line-height: 20px; color: #55635f;">This retelling is a design sample. It is shown on QITL only after a named reviewer approves it.</span>
+</div>
+<p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #7a5a1e;">CHAPTER 2</p>
+<h2 style="margin: 0 0 24px; font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; line-height: 40px; font-weight: 600;">The call</h2>
+<sc-for list="{{paras}}" as="p" hint-placeholder-count="3">
+<p style="margin: 0 0 24px; font-family: 'Source Serif 4', Georgia, serif; font-size: {{fontSize}}; line-height: {{lineHeight}};">{{p.text}} <a href="#" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #0c2927; background: #dce5df; border-radius: 2px; padding: 1px 6px; text-decoration: none; white-space: nowrap;">{{p.ref}}</a></p>
+</sc-for>
+
+<figure style="margin: 40px 0; padding: 32px 0; border-top: 1px solid #d9d2c3; border-bottom: 1px solid #d9d2c3;">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #0c2927; display: flex; align-items: center; gap: 6px;"><span aria-hidden="true">✦</span>The Quran states</p>
+<div style="height: 18px; width: 90%; background: #efe9dc; border-radius: 2px; margin: 16px 0 12px auto;"></div>
+<div style="height: 18px; width: 55%; background: #efe9dc; border-radius: 2px; margin: 0 0 16px auto;"></div>
+<figcaption style="font-size: 13px; color: #55635f;">Q 29:14 · canonical Arabic and licensed translation load here</figcaption>
+</figure>
+
+<section aria-label="Reflection" style="background: #dce5df; border-radius: 8px; padding: 28px;">
+<p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #3d5a4e;">REFLECT</p>
+<p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 21px; line-height: 32px;">What keeps a person patient when the people closest to them refuse to listen?</p>
+</section>
+
+<div style="display: flex; justify-content: space-between; margin-top: 40px; padding-top: 24px; border-top: 1px solid #d9d2c3;">
+<a href="#" style="font-size: 15px;">← Chapter 1 · Before Nuh</a>
+<a href="#" style="font-size: 15px; font-weight: 600;">Chapter 3 · The Ark →</a>
+</div>
+</article>
+
+<!-- Evidence rail -->
+<aside aria-label="Sources and connections" style="width: 300px; flex: none; padding-top: 48px; display: flex; flex-direction: column; gap: 28px;">
+<section>
+<h2 style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">IN THIS CHAPTER</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;">
+<sc-for list="{{refs}}" as="r" hint-placeholder-count="4">
+<li style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px; border-bottom: 1px solid #d9d2c3; padding-bottom: 8px;"><span style="display: inline-flex; gap: 6px; color: #0c2927; font-weight: 600;"><span aria-hidden="true">✦</span>Quran</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px;">{{r}}</span></li>
+</sc-for>
+<li style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: #55635f;"><span>? Hadith</span><span>None linked yet</span></li>
+</ul>
+</section>
+<section>
+<h2 style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #55635f;">CONNECTED</h2>
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<a href="Timeline-Atlas.dc.html" style="display: block; border: 1px solid #d9d2c3; border-radius: 4px; padding: 12px; text-decoration: none; color: #0b171b; background: #fffdf8;"><span style="display: block; font-size: 12px; color: #55635f;">Place</span>Al-Judi <span style="font-size: 12px; color: #7a4e00;">◆ location disputed</span></a>
+<a href="Timeline-Atlas.dc.html" style="display: block; border: 1px solid #d9d2c3; border-radius: 4px; padding: 12px; text-decoration: none; color: #0b171b; background: #fffdf8;"><span style="display: block; font-size: 12px; color: #55635f;">Timeline</span>Between Adam and Ibrahim · order only</a>
+<a href="#" style="display: block; border: 1px solid #d9d2c3; border-radius: 4px; padding: 12px; text-decoration: none; color: #0b171b; background: #fffdf8;"><span style="display: block; font-size: 12px; color: #55635f;">Surah</span>Nuh (71)</a>
+</div>
+</section>
+<p style="margin: 0; font-size: 13px; line-height: 20px; color: #55635f;">No figurative images of prophets are used on QITL. Illustrations are geometric or schematic.</p>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { level: 'full' }; }
+  renderVals() {
+    const { level } = this.state;
+    const text = {
+      kids: [
+        { text: 'Nuh asked his people to worship Allah alone. He told them by day and by night.', ref: 'Q 71:5' },
+        { text: 'Many did not want to hear. They put their fingers in their ears.', ref: 'Q 71:7' },
+        { text: 'Nuh stayed patient for a very long time.', ref: 'Q 29:14' }
+      ],
+      young: [
+        { text: 'Nuh called his people to worship Allah alone, and he called them by night and by day.', ref: 'Q 71:5' },
+        { text: 'The more he called, the more they turned away. The Quran describes them putting their fingers in their ears and covering themselves with their garments.', ref: 'Q 71:7' },
+        { text: 'The Quran states that Nuh remained among his people for a thousand years less fifty.', ref: 'Q 29:14' }
+      ],
+      full: [
+        { text: 'Nuh called his people to worship Allah alone. He addressed them openly and in private, and the Quran records his words to his Lord: that he had called them by night and by day.', ref: 'Q 71:5' },
+        { text: 'His calling only increased their flight. The Quran describes them putting their fingers in their ears, covering themselves with their garments, persisting and growing arrogant.', ref: 'Q 71:7' },
+        { text: 'The Quran states that he remained among them a thousand years less fifty. Scholars differ on how this span is to be understood; QITL does not convert it into a date.', ref: 'Q 29:14' }
+      ]
+    };
+    const seg = (on) => 'min-height: 36px; padding: 0 14px; border: 0; border-radius: 2px; font: inherit; font-size: 14px; cursor: pointer; ' + (on ? 'background: #f7f3ea; color: #0c2927; font-weight: 600;' : 'background: transparent; color: #dce5df;');
+    const chapters = [['01','Before Nuh'],['02','The call'],['03','The Ark'],['04','The Flood'],['05','Al-Judi'],['06','Lessons']];
+    return {
+      levels: [['kids','Kids'],['young','Young learners'],['full','Full story']].map(([id,label]) => ({ label, sel: level === id ? 'true' : 'false', style: seg(level === id), pick: () => this.setState({ level: id }) })),
+      chapters: chapters.map(([n,t]) => ({ n, t, style: 'display: flex; gap: 10px; align-items: baseline; padding: 8px 0 8px 16px; margin-left: -1px; text-decoration: none; font-size: 15px; ' + (n === '02' ? 'border-left: 2px solid #b8944d; color: #0b171b; font-weight: 600;' : 'border-left: 2px solid transparent; color: #55635f;') })),
+      paras: text[level],
+      fontSize: level === 'kids' ? '22px' : '19px',
+      lineHeight: level === 'kids' ? '36px' : '32px',
+      refs: ['Q 71:5', 'Q 71:7', 'Q 29:14', 'Q 11:25–49']
+    };
+  }
+}
+</script>
+</body>
+</html>

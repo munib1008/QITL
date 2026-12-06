@@ -10,7 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 type Themed = string | Record<string, string>;
 interface Tok { name: string; value: Themed }
-interface TypeStyle { name: string; family?: string; fontSize: string; lineHeight: string; fontWeight: number; letterSpacing?: string }
+interface TypeStyle { name: string; family?: string; fontSize: string; lineHeight: string; fontWeight: number; letterSpacing?: string; fontStyle?: string }
 interface Tokens {
   color: { themes: { id: string }[]; tokens: Tok[] };
   type: { families: Record<string, string>; groups: { family: string; styles: TypeStyle[] }[] };
@@ -20,15 +20,17 @@ interface Tokens {
   breakpoint: { tokens: Tok[] };
   size: { tokens: Tok[] };
   zIndex: { tokens: Tok[] };
+  opacity?: { tokens: Tok[] };
 }
 
 /** next/font exposes self-hosted faces as --ff-* variables; the literal family names stay as fallbacks. */
 const FAMILY_VARS: Record<string, string> = {
-  display: 'var(--ff-inter, "Inter"), var(--ff-naskh, "Noto Naskh Arabic"), system-ui, sans-serif',
-  sans: 'var(--ff-inter, "Inter"), var(--ff-plex-ar, "IBM Plex Sans Arabic"), system-ui, sans-serif',
+  display: 'var(--ff-serif, "Source Serif 4"), var(--ff-naskh, "Noto Naskh Arabic"), Georgia, serif',
+  sans: 'var(--ff-plex, "IBM Plex Sans"), var(--ff-plex-ar, "IBM Plex Sans Arabic"), system-ui, sans-serif',
   quran: 'var(--ff-amiri-quran, "Amiri Quran"), var(--ff-amiri, "Amiri"), var(--ff-naskh, "Noto Naskh Arabic"), serif',
   naskh: 'var(--ff-naskh, "Noto Naskh Arabic"), var(--ff-amiri, "Amiri"), serif',
-  mono: 'var(--ff-inter, "Inter"), ui-monospace, monospace',
+  mono: 'var(--ff-plex-mono, "IBM Plex Mono"), var(--ff-plex-ar, "IBM Plex Sans Arabic"), ui-monospace, monospace',
+  urdu: 'var(--ff-nastaliq, "Noto Nastaliq Urdu"), var(--ff-naskh, "Noto Naskh Arabic"), serif',
 };
 
 export function loadTokens(path = resolve(root, "design/tokens/tokens.json")): Tokens {
@@ -64,14 +66,15 @@ export function buildCss(tokens: Tokens): string {
     const body = themed.map((t) => `    --${t.name}: ${themeValue(t, "dark")};`).join("\n");
     blocks.push(`@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) {\n${body}\n  }\n}`);
   }
-  const flat = [...tokens.spacing.tokens, ...tokens.radius.tokens, ...tokens.breakpoint.tokens, ...tokens.size.tokens, ...tokens.zIndex.tokens];
+  const flat = [...tokens.spacing.tokens, ...tokens.radius.tokens, ...tokens.breakpoint.tokens, ...tokens.size.tokens, ...tokens.zIndex.tokens, ...(tokens.opacity?.tokens ?? [])];
   const families = Object.keys(tokens.type.families).map((k) => `  --font-${k}: ${FAMILY_VARS[k] ?? tokens.type.families[k]};`);
   const statics = `:root {\n${flat.map((t) => `  --${t.name}: ${t.value as string};`).join("\n")}\n${families.join("\n")}\n}`;
   const typeClasses = tokens.type.groups.flatMap((g) =>
     g.styles.map((s) => {
       const fam = s.family ?? g.family;
       const ls = s.letterSpacing ? ` letter-spacing: ${s.letterSpacing};` : "";
-      return `.type-${s.name} { font: ${s.fontWeight} ${s.fontSize}/${s.lineHeight} var(--font-${fam});${ls} }`;
+      const style = s.fontStyle && s.fontStyle !== "normal" ? `${s.fontStyle} ` : "";
+      return `.type-${s.name} { font: ${style}${s.fontWeight} ${s.fontSize}/${s.lineHeight} var(--font-${fam});${ls} }`;
     }),
   );
   return [
@@ -91,6 +94,7 @@ export function buildTs(tokens: Tokens): string {
     radius: tokens.radius.tokens.map((t) => t.name),
     breakpoints: Object.fromEntries(tokens.breakpoint.tokens.map((t) => [t.name.replace(/^bp-/, ""), t.value as string])),
     zIndex: tokens.zIndex.tokens.map((t) => t.name),
+    opacity: (tokens.opacity?.tokens ?? []).map((t) => t.name),
     families: Object.keys(tokens.type.families),
     typeStyles: tokens.type.groups.flatMap((g) => g.styles.map((s) => s.name)),
   };

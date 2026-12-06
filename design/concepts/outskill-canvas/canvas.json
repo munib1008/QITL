@@ -1,0 +1,24 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-12-06T10:00:00Z"},
+  "title": "QITL — Quran in Timeline",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 5600, "title": "Home — the exhibition", "expand": "fill"},
+    "Quran-Reader.dc.html": {"x": 1560, "y": 0, "w": 1440, "h": 900, "title": "Quran reader — Read / Study / Explore", "is_interactive": true},
+    "Timeline-Atlas.dc.html": {"x": 1560, "y": 1020, "w": 1440, "h": 900, "title": "Timeline + Atlas", "is_interactive": true},
+    "Story.dc.html": {"x": 1560, "y": 2040, "w": 1440, "h": 1500, "title": "Prophet story — Nuh", "is_interactive": true},
+    "Editorial-Console.dc.html": {"x": 1560, "y": 3660, "w": 1440, "h": 900, "title": "Editorial console — review queue", "is_interactive": true},
+    "Mobile-Reader.dc.html": {"x": 3120, "y": 0, "w": 390, "h": 844, "title": "Mobile — reader + study sheet"},
+    "Mobile-Arabic.dc.html": {"x": 3590, "y": 0, "w": 390, "h": 844, "title": "Mobile — Arabic home (RTL)"},
+    "Design-Studio.dc.html": {"x": 3120, "y": 1020, "w": 1280, "h": 1240, "title": "OUTSKILL Design Studio — evidence system"}
+  },
+  "order": ["Main.dc.html", "Quran-Reader.dc.html", "Timeline-Atlas.dc.html", "Story.dc.html", "Editorial-Console.dc.html", "Mobile-Reader.dc.html", "Mobile-Arabic.dc.html", "Design-Studio.dc.html"],
+  "notes": {
+    "title": {"x": 0, "y": -300, "text": "QITL — Contemporary Islamic Editorial Architecture", "kind": "title1", "maxW": 4400}
+  },
+  "designSystems": [
+    {"title": "QITL OUTSKILL", "namespace": "qitl-outskill", "artifact": "https://claude.ai/code/artifact/4d5d379a-be2e-4445-b5a6-315f736dc432", "version": "1796504651-23b8", "copiedAt": "2026-12-06T10:00:00Z"}
+  ]
+}

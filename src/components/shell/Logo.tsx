@@ -2,9 +2,9 @@ import Image from "next/image";
 import { BRAND_FULL, BRAND_TAGLINE } from "@/lib/brand";
 
 /**
- * The QITL lockup: the approved emblem (raster, from brand/source) beside a live-text wordmark. Text stays sharp at
+ * The QITL lockup: the approved hexagonal ribbon emblem (raster, from brand/source/qitl-emblem.png) beside a live-text wordmark. Text stays sharp at
  * every size, follows the theme and can be localised; the raster wordmark in public/brand/qitl-logo*.png is kept for
- * large uses (social card, print). "auto" shows the green emblem on light surfaces and the ivory one on dark ones.
+ * large uses (social card, print). The emblem is never recoloured, so the light and dark files are the same artwork.
  */
 export function Logo({
   height = 44,
@@ -17,7 +17,7 @@ export function Logo({
   priority?: boolean;
   tagline?: string;
 }) {
-  const w = Math.round(height * 0.89);
+  const w = Math.round(height * 0.91);
   const common = { width: w, height, priority, sizes: `${w}px`, alt: BRAND_FULL } as const;
   return (
     <span className={`qitl-logo qitl-logo-${tone}`} style={{ ["--logo-h" as string]: `${height}px` }}>
@@ -40,7 +40,7 @@ export function Mark({ size = 32, tone = "light", label }: { size?: number; tone
       src={tone === "dark" ? "/brand/qitl-mark-dark.webp" : "/brand/qitl-mark.webp"}
       alt={label ?? ""}
       aria-hidden={label ? undefined : true}
-      width={Math.round(size * 0.89)}
+      width={Math.round(size * 0.91)}
       height={size}
     />
   );

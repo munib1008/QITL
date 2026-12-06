@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>QITL — الصفحة الرئيسية</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@500;600&amp;family=Noto+Naskh+Arabic:wght@400;600&amp;display=swap">
+<style>body{margin:0}a{color:#0c2927}a:hover{color:#3d5a4e}</style>
+</helmet>
+<div dir="rtl" lang="ar" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #f7f3ea; color: #0b171b; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 16px; line-height: 28px;">
+<section style="background: #0c2927; color: #f7f3ea; padding: 0 20px 28px; position: relative; overflow: hidden;">
+<svg aria-hidden="true" width="160" height="160" viewBox="0 0 56 56" style="position: absolute; left: -40px; top: 40px; opacity: 0.18;"><g fill="none" stroke="#a8beb2" stroke-width="0.6"><rect x="18" y="18" width="20" height="20"></rect><rect x="18" y="18" width="20" height="20" transform="rotate(45 28 28)"></rect></g></svg>
+<header style="height: 56px; display: flex; align-items: center; justify-content: space-between; position: relative;">
+<span dir="ltr" style="display: flex; align-items: center; gap: 8px;"><img src="/_blob/0f35333e7207124e9ce68a9937b49cd0" alt="QITL logo" width="28" height="28" style="display: block; width: 28px; height: 28px; object-fit: contain;"><span style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; letter-spacing: 0.06em; font-size: 14px;">QITL</span></span>
+<button type="button" aria-label="القائمة" style="width: 44px; height: 44px; border: 0; background: transparent; color: #f7f3ea; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</header>
+<p style="margin: 16px 0 8px; font-size: 13px; font-weight: 600; color: #d4b26e; position: relative;">أطلس المعرفة الإسلامية</p>
+<h1 style="margin: 0; font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-size: 34px; line-height: 1.6; font-weight: 700; position: relative;">اكتشف الصلات بين الوحي والتاريخ والمعرفة.</h1>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 28px; color: #dce5df; position: relative;">استكشف القصة. تتبّع الدليل.</p>
+<label style="margin-top: 20px; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px; background: #fffdf8; border-radius: 4px; position: relative;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#55635f" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">بحث</span><input type="search" placeholder="ابحث عن سورة، نبي، مكان…" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 15px; outline: none;"></label>
+<div style="display: flex; gap: 8px; margin-top: 16px; position: relative;">
+<a href="#" style="flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; background: #b8944d; color: #0b171b; border-radius: 4px; font-weight: 600; font-size: 15px; text-decoration: none;">ابدأ الرحلة</a>
+<a href="#" style="flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid #a8beb2; color: #f7f3ea; border-radius: 4px; font-size: 15px; text-decoration: none;">اقرأ القرآن</a>
+</div>
+</section>
+
+<section style="padding: 24px 20px;">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #55635f;">قبل التاريخ المدوّن</p>
+<p style="margin: 0 0 12px; font-size: 13px; color: #55635f;">ترتيب نسبي · التاريخ غير معروف</p>
+<ol style="list-style: none; margin: 0; padding: 0;">
+<sc-for list="{{stops}}" as="s" hint-placeholder-count="5">
+<li><a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid #d9d2c3; text-decoration: none; color: #0b171b;"><span style="font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; color: #7a5a1e; width: 20px;">{{s.n}}</span><span style="flex: 1; font-family: 'Amiri', serif; font-size: 20px;">{{s.name}} <span style="font-size: 14px; color: #55635f;">عليه السلام</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5e716d" stroke-width="1.5" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a></li>
+</sc-for>
+</ol>
+</section>
+
+<nav aria-label="التنقل الرئيسي" style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; padding-bottom: 12px; box-sizing: border-box; background: #fffdf8; border-top: 1px solid #d9d2c3; display: flex;">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<a href="#" style="{{t.style}}"><span style="width: 20px; height: 2px; background: {{t.bar}};"></span>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      stops: [{n:'01',name:'آدم'},{n:'02',name:'نوح'},{n:'03',name:'إبراهيم'},{n:'04',name:'موسى'},{n:'05',name:'عيسى'}],
+      tabs: ['الرئيسية','اقرأ','استكشف','مكتبتي'].map((label, i) => ({ label, bar: i === 0 ? '#b8944d' : 'transparent', style: 'flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-decoration: none; font-size: 13px; ' + (i === 0 ? 'color: #0c2927; font-weight: 600;' : 'color: #55635f;') }))
+    };
+  }
+}
+</script>
+</body>
+</html>
